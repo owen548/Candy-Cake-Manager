@@ -14,8 +14,8 @@
 :root{--pink:#e83f7b;--pink2:#f9d6e3;--brown:#40251d;--cream:#fff3e5;--bg:#f8f3ed;--muted:#8b7d76;--line:#eadfd5;--green:#21845b;--red:#b84242;--shadow:0 8px 26px #40251d12}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--brown);font-family:ui-rounded,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{max-width:1180px;margin:auto;min-height:100vh;padding-bottom:88px}
-header{background:var(--brown);color:white;padding:18px 20px 16px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #0002}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.head-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.brand{display:flex;align-items:center;gap:11px}.brandmark{width:42px;height:42px;border-radius:14px;background:var(--pink);display:grid;place-items:center;color:white;font-weight:1000;font-size:23px}.brand h1{font-size:18px;margin:0;letter-spacing:.2px}.brand small{color:#f4cbd8;font-size:11px}
+header{background:var(--brown);color:white;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #0002}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.head-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.backup-pill{background:#ffffff1c;color:#fff3e5;border:1px solid #ffffff2e;border-radius:10px;padding:7px 10px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}.backup-pill.due{background:var(--pink);border-color:var(--pink);color:white}.brand{display:flex;align-items:center;gap:11px}.brandmark{width:42px;height:42px;border-radius:14px;background:var(--pink);display:grid;place-items:center;color:white;font-weight:1000;font-size:23px}.brand h1{font-size:18px;margin:0;letter-spacing:.2px}.brand small{color:#f4cbd8;font-size:11px}
 main{padding:20px}.hello{display:flex;justify-content:space-between;align-items:end;margin:5px 0 18px;gap:10px}.hello h2{margin:0;font-size:24px}.hello p{margin:5px 0 0;color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat,.panel,.card{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.stat{padding:16px}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:8px;letter-spacing:-.5px}.stat em{font-style:normal;font-size:11px;color:var(--muted)}
 .panel{padding:17px;margin-top:15px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.panel h3{margin:0;font-size:16px}.muted{color:var(--muted);font-size:12px}
@@ -35,7 +35,7 @@ main{padding:20px}.hello{display:flex;justify-content:space-between;align-items:
 </head>
 <body>
 <div class="app">
-<header><div class="top"><div class="brand"><div class="brandmark">C</div><div><h1>Candy Cake</h1><small>MANAGER · GESTION DE LA PÂTISSERIE</small></div></div><button class="btn small secondary" type="button" onclick="openBackup()">Sauvegarde</button></div></header>
+<header><div class="top"><div class="brand"><div class="brandmark">C</div><div><h1>Candy Cake</h1><small>MANAGER · GESTION DE LA PÂTISSERIE</small></div></div><div class="head-actions"><button class="backup-pill" id="backupTimer" type="button" onclick="openBackup()" title="Compte à rebours sauvegarde automatique">⏳ 7j 00h</button><button class="btn small secondary" type="button" onclick="openBackup()">Sauvegarde</button></div></div></header>
 <nav class="nav"><div class="navinner">
 <button class="active" data-view="home"><b>⌂</b>Accueil</button><button data-view="orders"><b>＋</b>Commandes</button><button data-view="clients"><b>♙</b>Clients</button><button data-view="finance"><b>◒</b>Finances</button><button data-view="reports"><b>▤</b>Rapports</button>
 </div></nav>
@@ -135,7 +135,10 @@ function updateLive(){let its=currentItems(),cost=its.reduce((s,i)=>s+i.qty*i.co
 function saveOrder(id){let name=document.getElementById('oClient').value.trim(),items=currentItems(),total=items.reduce((s,i)=>s+i.qty*i.price,0),paid=Number(document.getElementById('oPaid').value||0);if(!name||!items.length||total<=0)return toast('Indique le client et au moins un produit avec un prix de vente.');if(items.some(i=>!i.name||i.qty<=0||i.price<0||i.cost<0))return toast('Vérifie les produits, quantités et montants.');if(paid>total)return toast('Le montant payé dépasse le prix de vente.');let c=addClientQuick(name);let obj={id:id||crypto.randomUUID(),clientId:c.id,date:document.getElementById('oDate').value,time:document.getElementById('oTime').value,total,paid,items,extraCost:Number(document.getElementById('oExtra').value)||0,status:document.getElementById('oStatus').value,notes:document.getElementById('oNotes').value.trim(),clientNameSnapshot:name,updated:new Date().toISOString()};if(id){let ix=db.orders.findIndex(o=>o.id===id);db.orders[ix]=obj}else{obj.created=new Date().toISOString();db.orders.push(obj)}save();closeModal();toast(id?'Commande modifiée.':'Commande enregistrée.')}
 function renderOrders(){let q=(document.getElementById('orderSearch')?.value||'').toLowerCase();let arr=[...db.orders].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).filter(o=>orderClientName(o).toLowerCase().includes(q)||o.id.toLowerCase().includes(q));document.getElementById('orderCount').textContent=arr.length+' commande(s)';document.getElementById('ordersList').innerHTML=arr.length?`<div class="tablewrap"><table><thead><tr><th>Date / heure</th><th>Client</th><th>Vente</th><th>Payé</th><th>Bénéfice brut</th><th>Statut</th><th></th></tr></thead><tbody>${arr.map(o=>`<tr><td>${dateLabel(o.date)}<br><small>${esc(o.time)}</small></td><td><strong>${esc(orderClientName(o))}</strong></td><td>${money(o.total)}</td><td>${money(o.paid)}</td><td>${money(o.total-orderCost(o))}</td><td><span class="pill ${o.status==='cancelled'?'orange':'green'}">${o.status==='cancelled'?'Annulée':'Confirmée'}</span></td><td><button class="btn secondary small" onclick="orderDetail('${o.id}')">Voir</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Aucune commande pour le moment.</div>'}
 function orderDetail(id){let o=db.orders.find(x=>x.id===id);modal('Détail de la commande',`<p><strong>${esc(orderClientName(o))}</strong><br><span class="muted">${dateLabel(o.date)} à ${esc(o.time)} · Réf. ${o.id.slice(0,8)}</span></p><div class="totalbox"><div><span>Prix de vente</span><strong>${money(o.total)}</strong></div><div><span>Déjà payé</span><strong>${money(o.paid)}</strong></div><div><span>Reste dû</span><strong>${money(o.total-o.paid)}</strong></div><div><span>Coût de réalisation</span><strong>${money(orderCost(o))}</strong></div><div class="big"><span>Bénéfice brut</span><strong>${money(o.total-orderCost(o))}</strong></div></div><p class="muted">Articles : ${(o.items||[]).map(i=>`${esc(i.name)} (${i.qty} × vente ${money(i.price??0)} / coût ${money(i.cost)})`).join(', ')||'Non détaillés'}<br>Notes : ${esc(o.notes||'—')}</p><div class="actions"><button class="btn" onclick="closeModal();openOrder('${o.id}')">Modifier</button><button class="btn danger" onclick="deleteOrder('${o.id}')">Supprimer</button></div>`)}
-function deleteOrder(id){let o=db.orders.find(x=>x.id===id);if(!o)return;openConfirmModal('Supprimer la commande',`Supprimer définitivement la commande de ${money(o.total)} du ${dateLabel(o.date)} pour ${orderClientName(o)} ? Elle disparaîtra de l’accueil, de la liste des commandes, de tous les historiques clients, des rapports, des exports et de tous les calculs. Cette action est irréversible sauf restauration d’une sauvegarde.`,'Supprimer',()=>{db.orders=db.orders.filter(x=>x.id!==id);save();closeModal();renderAll();toast('Commande supprimée de tous les historiques et calculs.')})}
+function deleteOrder(id){let o=db.orders.find(x=>x.id===id);if(!o)return;openConfirmModal('Supprimer la commande',`Supprimer définitivement la commande de ${money(o.total)} du ${dateLabel(o.date)} pour ${orderClientName(o)} ? Elle disparaîtra de l’accueil, de la liste des commandes, de tous les historiques clients, des rapports, des exports et de tous les calculs. Cette action est irréversible sauf restauration d’une sauvegarde.`,'Supprimer',()=>{db.orders=db.orders.filter(x=>x.id!==id);save();closeModal();renderAll();
+tickBackup();
+if(backupIntervalId)clearInterval(backupIntervalId);
+backupIntervalId=setInterval(tickBackup,1000);toast('Commande supprimée de tous les historiques et calculs.')})}
 function renderClients(){let q=(document.getElementById('clientSearch')?.value||'').toLowerCase();let arr=db.clients.filter(c=>(c.name+' '+c.phone).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));document.getElementById('clientCount').textContent=arr.length+' client(s)';document.getElementById('clientsList').innerHTML=arr.length?arr.map(c=>{let os=db.orders.filter(o=>o.clientId===c.id&&o.status!=='cancelled');let spent=os.reduce((s,o)=>s+o.total,0);return `<div class="clientrow"><div><strong>${esc(c.name)}</strong><small>${esc(c.phone||'Téléphone non renseigné')} · ${os.length} commande(s)</small></div><div style="text-align:right"><strong>${money(spent)}</strong><br><button class="btn secondary small" onclick="clientDetail('${c.id}')">Historique</button></div></div>`}).join(''):'<div class="empty">Aucun client trouvé.</div>'}
 function clientDetail(id){let c=db.clients.find(x=>x.id===id);if(!c)return;let allOs=db.orders.filter(o=>o.clientId===id).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));let os=allOs.filter(o=>o.status!=='cancelled');let spent=os.reduce((s,o)=>s+o.total,0),profit=os.reduce((s,o)=>s+o.total-orderCost(o),0);modal('Fiche client',`<h2 style="margin:4px 0">${esc(c.name)}</h2><p class="muted">${esc(c.phone||'Téléphone non renseigné')}</p><div class="grid"><div class="stat"><span>Commandes</span><strong>${os.length}</strong></div><div class="stat"><span>Total acheté</span><strong>${money(spent)}</strong></div></div><p class="muted">Bénéfice brut généré : <strong>${money(profit)}</strong><br>Client depuis le ${dateLabel(c.created)}</p><h3>Historique</h3>${allOs.length?allOs.map(o=>{let desc=(o.items||[]).map(i=>i.name).filter(Boolean).join(', ')||o.notes||'Commande';return `<div class="clientrow"><div><strong>${dateLabel(o.date)} · ${esc(o.time)}</strong><small>${esc(desc)}${o.status==='cancelled'?' · Annulée':''}</small></div><div style="text-align:right"><strong style="display:block;margin-bottom:5px">${money(o.total)}</strong><div class="actions" style="justify-content:flex-end;gap:5px"><button class="btn secondary small" onclick="orderDetail('${o.id}')">Voir</button><button class="btn danger small" onclick="deleteOrderFromClient('${o.id}','${c.id}')">Supprimer</button></div></div></div>`}).join(''):'<div class="empty">Aucun achat enregistré.</div>'}<div class="actions" style="margin-top:15px"><button class="btn" onclick="closeModal();openOrderFor('${c.id}')">Nouvelle commande</button><button class="btn secondary" onclick="editClient('${c.id}')">Modifier client</button><button class="btn danger" onclick="deleteClient('${c.id}')">Supprimer la fiche</button></div>`)}
 function deleteOrderFromClient(orderId,clientId){let o=db.orders.find(x=>x.id===orderId);if(!o)return;openConfirmModal('Supprimer cette commande',`Supprimer définitivement cette commande de ${money(o.total)} du ${dateLabel(o.date)} ? Elle disparaîtra totalement de toutes les statistiques et des données calculées.`,'Supprimer',()=>{db.orders=db.orders.filter(x=>x.id!==orderId);save();clientDetail(clientId);toast('Commande supprimée définitivement.')})}
@@ -153,8 +156,122 @@ function renderReports(){let p=document.getElementById('rankPeriod').value,b=doc
 function customReport(){let f=document.getElementById('repFrom').value,t=document.getElementById('repTo').value;if(!f||!t||f>t)return toast('Choisis une période valide.');let os=filteredOrders(f,t).filter(o=>o.status!=='cancelled'),ex=db.expenses.filter(e=>e.date>=f&&e.date<=t),rev=os.reduce((s,o)=>s+o.total,0),paid=os.reduce((s,o)=>s+o.paid,0),cost=os.reduce((s,o)=>s+orderCost(o),0),charges=ex.reduce((s,e)=>s+e.amount,0);document.getElementById('customResult').innerHTML=`<div class="totalbox"><div><span>Chiffre d'affaires</span><strong>${money(rev)}</strong></div><div><span>Encaissements</span><strong>${money(paid)}</strong></div><div><span>Reste à encaisser</span><strong>${money(rev-paid)}</strong></div><div><span>Coûts directs</span><strong>${money(cost)}</strong></div><div><span>Charges générales</span><strong>${money(charges)}</strong></div><div class="big"><span>Bénéfice net estimé</span><strong>${money(rev-cost-charges)}</strong></div></div>`}
 function renderHome(){let d=dateNow(),month=d.slice(0,7),os=db.orders.filter(o=>o.status!=='cancelled'&&o.date.startsWith(month)),rev=os.reduce((s,o)=>s+o.total,0),paid=os.reduce((s,o)=>s+o.paid,0),profit=rev-os.reduce((s,o)=>s+orderCost(o),0)-db.expenses.filter(e=>e.date.startsWith(month)).reduce((s,e)=>s+e.amount,0);setText('sRevenue',money(rev));setText('sPaid',money(paid));setText('sProfit',money(profit));setText('sClients',db.clients.length);let recent=[...db.orders].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,5);document.getElementById('recent').innerHTML=recent.length?recent.map(o=>`<div class="clientrow"><div><strong>${esc(orderClientName(o))}</strong><small>${dateLabel(o.date)} · ${esc(o.time)}</small></div><strong>${money(o.total)}</strong></div>`).join(''):'<div class="empty">Tes commandes apparaîtront ici.</div>';let top=rankingData('month','spent').slice(0,5);document.getElementById('topHome').innerHTML=top.length?top.map((x,i)=>`<div class="clientrow"><div><strong>${i+1}. ${esc(x.name)}</strong><small>${x.count} commande(s)</small></div><strong>${money(x.spent)}</strong></div>`).join(''):'<div class="empty">Aucun classement disponible.</div>'}
 function renderAll(){renderHome();renderOrders();renderClients();if(document.getElementById('finance').classList.contains('active'))renderFinance();if(document.getElementById('reports').classList.contains('active'))renderReports()}
-function exportJSON(){let blob=new Blob([JSON.stringify({...db,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});download(blob,'candy-cake-sauvegarde-'+dateNow()+'.json')}
-function openBackup(){modal('Sauvegarder / restaurer',`<p class="muted">Conserve régulièrement une copie de tes données dans un endroit sûr. La sauvegarde contient les clients, commandes et charges.</p><div class="actions"><button class="btn" onclick="exportJSON()">Télécharger une sauvegarde</button><label class="btn secondary">Restaurer un fichier<input type="file" accept="application/json" hidden onchange="importJSON(this.files[0])"></label></div><p class="muted" style="margin-top:15px">Attention : restaurer remplace les données actuellement présentes sur cet appareil.</p>`)}
+const BACKUP_META_KEY='candyCakeBackupMeta_v1';
+const WEEK_MS=7*24*60*60*1000;
+let backupMeta=loadBackupMeta();
+let autoBackupFired=false;
+let backupIntervalId=null;
+let chosenFileHandle=null;
+function loadBackupMeta(){
+  try{
+    let m=JSON.parse(localStorage.getItem(BACKUP_META_KEY));
+    if(m&&typeof m==='object'){
+      if(typeof m.enabled!=='boolean')m.enabled=true;
+      if(!m.fileName)m.fileName='candy-cake-sauvegarde';
+      if(!m.nextBackupAt)m.nextBackupAt=Date.now()+WEEK_MS;
+      return m;
+    }
+  }catch(e){}
+  let def={enabled:true,fileName:'candy-cake-sauvegarde',lastBackupAt:null,nextBackupAt:Date.now()+WEEK_MS};
+  saveBackupMeta(def);
+  return def;
+}
+function saveBackupMeta(m=backupMeta){try{localStorage.setItem(BACKUP_META_KEY,JSON.stringify(m))}catch(e){}}
+function formatShortCountdown(ms){
+  if(ms<=0)return '⚠️ Sauvegarde due';
+  let d=Math.floor(ms/86400000),h=Math.floor((ms%86400000)/3600000),m=Math.floor((ms%3600000)/60000),s=Math.floor((ms%60000)/1000);
+  if(d>0)return `⏳ ${d}j ${String(h).padStart(2,'0')}h`;
+  if(h>0)return `⏳ ${h}h ${String(m).padStart(2,'0')}m`;
+  return `⏳ ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
+}
+function formatFullCountdown(ms){
+  if(ms<=0)return 'Maintenant (sauvegarde due)';
+  let d=Math.floor(ms/86400000),h=Math.floor((ms%86400000)/3600000),m=Math.floor((ms%3600000)/60000),s=Math.floor((ms%60000)/1000);
+  return `${d}j ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
+}
+function resetBackupCountdown(){
+  backupMeta.lastBackupAt=Date.now();
+  backupMeta.nextBackupAt=Date.now()+WEEK_MS;
+  autoBackupFired=false;
+  saveBackupMeta();
+  updateBackupUI();
+}
+function updateBackupUI(){
+  let el=document.getElementById('backupTimer');
+  let rem=backupMeta.enabled?(backupMeta.nextBackupAt-Date.now()):null;
+  if(el){
+    if(!backupMeta.enabled){el.textContent='⏸ Auto off';el.classList.remove('due')}
+    else{el.textContent=formatShortCountdown(rem);el.classList.toggle('due',rem<=0)}
+  }
+  let mEl=document.getElementById('modalCountdown');
+  if(mEl)mEl.textContent=backupMeta.enabled?formatFullCountdown(rem):'Désactivée';
+}
+function tickBackup(){
+  updateBackupUI();
+  if(backupMeta.enabled&&Date.now()>=backupMeta.nextBackupAt&&!autoBackupFired){
+    autoBackupFired=true;
+    performBackup(true);
+  }
+}
+async function chooseBackupFile(){
+  if(!window.showSaveFilePicker){
+    toast('Sur iPhone, choisis le nom du fichier ci-dessous puis enregistre dans Fichiers lors du téléchargement.');
+    return;
+  }
+  try{
+    chosenFileHandle=await window.showSaveFilePicker({
+      suggestedName:(backupMeta.fileName||'candy-cake-sauvegarde')+'.json',
+      types:[{description:'Sauvegarde JSON',accept:{'application/json':['.json']}}]
+    });
+    backupMeta.chosenLabel=chosenFileHandle.name;
+    saveBackupMeta();
+    openBackup();
+    toast('Document cible sélectionné : '+chosenFileHandle.name);
+  }catch(e){}
+}
+async function performBackup(isAuto=false){
+  let payload=JSON.stringify({...db,exportedAt:new Date().toISOString()},null,2);
+  let baseName=(backupMeta.fileName||'candy-cake-sauvegarde').replace(/[^a-zA-Z0-9_-]/g,'-')|| 'candy-cake-sauvegarde';
+  if(chosenFileHandle){
+    try{
+      let w=await chosenFileHandle.createWritable();
+      await w.write(payload);
+      await w.close();
+      resetBackupCountdown();
+      toast(isAuto?'Sauvegarde hebdomadaire enregistrée dans '+chosenFileHandle.name:'Sauvegarde enregistrée dans '+chosenFileHandle.name);
+      return;
+    }catch(e){}
+  }
+  let blob=new Blob([payload],{type:'application/json'});
+  download(blob,`${baseName}-${dateNow()}.json`);
+  resetBackupCountdown();
+  toast(isAuto?'Sauvegarde hebdomadaire lancée ! Compte à rebours relancé pour 7 jours.':'Sauvegarde téléchargée ! Compte à rebours relancé pour 7 jours.');
+}
+function exportJSON(){performBackup(false)}
+function toggleAutoBackup(val){backupMeta.enabled=!!val;if(backupMeta.enabled&&backupMeta.nextBackupAt<=Date.now())backupMeta.nextBackupAt=Date.now()+WEEK_MS;autoBackupFired=false;saveBackupMeta();updateBackupUI()}
+function updateBackupName(val){backupMeta.fileName=val.trim()||'candy-cake-sauvegarde';saveBackupMeta()}
+function openBackup(){
+  let lastTxt=backupMeta.lastBackupAt?new Date(backupMeta.lastBackupAt).toLocaleString('fr-FR'):'Aucune encore';
+  let nextTxt=backupMeta.enabled?formatFullCountdown(backupMeta.nextBackupAt-Date.now()):'Désactivée';
+  let pickerBtn=window.showSaveFilePicker?`<button class="btn secondary small" type="button" onclick="chooseBackupFile()">Choisir le document cible</button>`:'';
+  modal('Sauvegarder / restaurer',`
+    <div class="totalbox">
+      <div><span>Prochaine sauvegarde auto (7j)</span><strong id="modalCountdown">${esc(nextTxt)}</strong></div>
+      <div><span>Dernière sauvegarde</span><strong>${esc(lastTxt)}</strong></div>
+      <div><span>Document choisi</span><strong>${esc(backupMeta.chosenLabel||(backupMeta.fileName+'.json'))}</strong></div>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;margin:10px 0;font-size:13px;font-weight:650;cursor:pointer">
+      <input type="checkbox" ${backupMeta.enabled?'checked':''} onchange="toggleAutoBackup(this.checked)"> Activer la sauvegarde automatique chaque semaine
+    </label>
+    <div class="field"><label>Nom du document de sauvegarde (.json)</label><input value="${esc(backupMeta.fileName)}" oninput="updateBackupName(this.value)" placeholder="candy-cake-sauvegarde"></div>
+    <div class="actions">
+      <button class="btn" type="button" onclick="performBackup(false)">Sauvegarder maintenant</button>
+      ${pickerBtn}
+      <label class="btn secondary">Restaurer un fichier<input type="file" accept="application/json" hidden onchange="importJSON(this.files[0])"></label>
+    </div>
+    <p class="muted" style="margin-top:14px">À la fin du décompte de 7 jours, l'enregistrement se déclenche et le compte à rebours repart pour 7 jours. Sur iPhone, valide simplement « Enregistrer dans Fichiers » si Safari le demande.</p>
+  `);
+}
 function importJSON(file){if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.clients)||!Array.isArray(x.orders)||!Array.isArray(x.expenses))throw 0;openConfirmModal('Restaurer la sauvegarde','Remplacer toutes les données actuelles par cette sauvegarde ?','Restaurer',()=>{db={clients:x.clients,orders:x.orders,expenses:x.expenses};save();closeModal();toast('Sauvegarde restaurée.')})}catch(e){toast('Fichier de sauvegarde invalide.')}};r.readAsText(file)}
 function exportCSV(){let rows=[['Date','Heure','Client','Référence','Produits','Vente FCFA','Payé FCFA','Reste dû FCFA','Coûts directs FCFA','Bénéfice brut FCFA','Statut'],...db.orders.map(o=>[o.date,o.time,clientName(o.clientId),o.id,(o.items||[]).map(i=>i.name).join(', '),o.total,o.paid,o.total-o.paid,orderCost(o),o.total-orderCost(o),o.status])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'candy-cake-commandes-'+dateNow()+'.csv')}
 function download(blob,name){let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
