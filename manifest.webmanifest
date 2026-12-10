@@ -1,0 +1,17 @@
+{
+  "name": "Candy Cake Manager",
+  "short_name": "Candy Cake",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f3ed",
+  "theme_color": "#e83f7b",
+  "description": "Gestion des clients, commandes et finances de Candy Cake",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
