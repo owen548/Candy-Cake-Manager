@@ -42,3 +42,10 @@ Dans chaque commande, ajoute un ou plusieurs produits et saisis pour chacun :
 - le coût de réalisation unitaire.
 
 Le chiffre d'affaires de la commande est calculé automatiquement à partir des produits. Le coût direct est calculé à partir des coûts de réalisation, auxquels s'ajoutent les éventuels autres coûts directs de commande. Le bénéfice brut est la différence entre les deux.
+
+
+## Suppression des fiches clients et des ventes (mise à jour)
+- Depuis le détail d'une fiche client, le propriétaire peut supprimer la fiche après confirmation.
+- Les ventes historiques liées à ce client sont conservées dans la comptabilité et anonymisées (nom mémorisé sur chaque vente), afin de ne pas fausser le chiffre d'affaires et les bénéfices. Le client supprimé disparaît du répertoire et du classement.
+- Depuis le détail d'une vente, le propriétaire peut supprimer définitivement la vente après une confirmation explicite. La vente est alors retirée du chiffre d'affaires, des bénéfices et des statistiques.
+- Une suppression définitive ne peut être annulée que par restauration d'une sauvegarde antérieure.
