@@ -49,3 +49,9 @@ Le chiffre d'affaires de la commande est calculé automatiquement à partir des 
 - Les ventes historiques liées à ce client sont conservées dans la comptabilité et anonymisées (nom mémorisé sur chaque vente), afin de ne pas fausser le chiffre d'affaires et les bénéfices. Le client supprimé disparaît du répertoire et du classement.
 - Depuis le détail d'une vente, le propriétaire peut supprimer définitivement la vente après une confirmation explicite. La vente est alors retirée du chiffre d'affaires, des bénéfices et des statistiques.
 - Une suppression définitive ne peut être annulée que par restauration d'une sauvegarde antérieure.
+
+
+## Mise à jour V4 — réinitialisation de l’accueil et suppression complète
+- Le bouton « Réinitialiser l’accueil » remet l’affichage du tableau de bord à son état initial, efface les recherches/rapports temporaires et revient sur l’accueil. Il ne supprime aucune donnée commerciale.
+- La suppression d’une commande retire l’enregistrement de la base locale `db.orders`. Elle disparaît donc de l’accueil, de l’historique des commandes, des historiques clients, des classements, des rapports et des exports. Les chiffres sont recalculés immédiatement.
+- Une confirmation explicite est demandée avant chaque suppression. Une commande supprimée ne peut être récupérée que depuis une sauvegarde antérieure.
