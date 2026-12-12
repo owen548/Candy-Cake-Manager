@@ -15,12 +15,12 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--brown);font-family:ui-rounded,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{max-width:1180px;margin:auto;min-height:100vh;padding-bottom:88px}
 header{background:var(--brown);color:white;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #0002}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.head-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.backup-pill{background:#ffffff1c;color:#fff3e5;border:1px solid #ffffff2e;border-radius:10px;padding:7px 10px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}.backup-pill.due{background:var(--pink);border-color:var(--pink);color:white}.brand{display:flex;align-items:center;gap:11px}.brandmark{width:42px;height:42px;border-radius:14px;background:var(--pink);display:grid;place-items:center;color:white;font-weight:1000;font-size:23px}.brand h1{font-size:18px;margin:0;letter-spacing:.2px}.brand small{color:#f4cbd8;font-size:11px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.head-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;justify-content:flex-end}.backup-pill{background:#ffffff1c;color:#fff3e5;border:1px solid #ffffff2e;border-radius:10px;padding:7px 10px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}.backup-pill.due{background:var(--pink);border-color:var(--pink);color:white}.brand{display:flex;align-items:center;gap:11px}.brandmark{width:42px;height:42px;border-radius:14px;background:var(--pink);display:grid;place-items:center;color:white;font-weight:1000;font-size:23px}.brand h1{font-size:18px;margin:0;letter-spacing:.2px}.brand small{color:#f4cbd8;font-size:11px}
 main{padding:20px}.hello{display:flex;justify-content:space-between;align-items:end;margin:5px 0 18px;gap:10px}.hello h2{margin:0;font-size:24px}.hello p{margin:5px 0 0;color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat,.panel,.card{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.stat{padding:16px}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:8px;letter-spacing:-.5px}.stat em{font-style:normal;font-size:11px;color:var(--muted)}
 .panel{padding:17px;margin-top:15px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.panel h3{margin:0;font-size:16px}.muted{color:var(--muted);font-size:12px}
 .btn{background:var(--pink);color:white;padding:11px 15px;border-radius:12px;font-weight:750;font-size:13px}.btn.secondary{background:var(--cream);color:var(--brown);border:1px solid var(--line)}.btn.dark{background:var(--brown)}.btn.danger{background:#fff0f0;color:var(--red)}.btn.small{padding:8px 10px;font-size:12px}
-.actions{display:flex;flex-wrap:wrap;gap:8px}.nav{position:fixed;bottom:0;left:0;right:0;background:#fffdfb;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:8;padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #40251d0c}.navinner{display:flex;width:min(100%,760px);justify-content:space-around}.nav button{background:transparent;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 9px}.nav button b{font-size:19px;font-weight:500}.nav button.active{color:var(--pink);font-weight:800}
+.actions{display:flex;flex-wrap:wrap;gap:8px}.nav{position:fixed;bottom:0;left:0;right:0;background:#fffdfb;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:8;padding:7px 0 calc(7px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #40251d0c}.navinner{display:flex;width:100%;max-width:960px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;justify-content:flex-start;gap:4px;padding:0 10px}.navinner::-webkit-scrollbar{display:none}.nav button{background:transparent;color:var(--muted);font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 11px;flex:0 0 auto;min-width:70px;white-space:nowrap}.nav button b{font-size:19px;font-weight:500}.nav button.active{color:var(--pink);font-weight:800}
 .view{display:none}.view.active{display:block}.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}.field label{font-size:12px;font-weight:750}.field input,.field select,.field textarea,.search{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fffdfa;color:var(--brown);outline:none}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:var(--pink);box-shadow:0 0 0 3px #e83f7b18}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}th{font-size:11px;color:var(--muted);font-weight:700}td strong{font-weight:800}
 .pill{display:inline-block;padding:4px 8px;border-radius:20px;background:var(--pink2);color:#9b2851;font-size:10px;font-weight:800}.pill.green{background:#e4f5ec;color:var(--green)}.pill.orange{background:#fff0d8;color:#94621c}
@@ -30,14 +30,82 @@ main{padding:20px}.hello{display:flex;justify-content:space-between;align-items:
 .totalbox{background:var(--cream);border-radius:13px;padding:13px;margin:13px 0}.totalbox div{display:flex;justify-content:space-between;margin:5px 0;font-size:13px}.totalbox .big{font-weight:900;font-size:17px;border-top:1px solid #e6d5c6;padding-top:8px;margin-top:8px}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--brown);color:white;padding:12px 17px;border-radius:12px;z-index:40;display:none;font-size:13px;box-shadow:var(--shadow);max-width:90%;text-align:center}
 @media(max-width:700px){main{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:13px}.stat strong{font-size:19px}.hello h2{font-size:21px}.row,.three{grid-template-columns:1fr 1fr}.hide-mobile{display:none}}
-@media(min-width:900px){.nav{position:sticky;top:72px;bottom:auto;border:0;background:transparent;box-shadow:none;padding:0 20px}.navinner{justify-content:flex-start;gap:8px}.nav button{flex-direction:row;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}.nav button b{font-size:15px}.app{padding-bottom:30px}}
+@media(min-width:900px){.nav{position:sticky;top:72px;bottom:auto;border:0;background:transparent;box-shadow:none;padding:0 20px}.navinner{justify-content:flex-start;gap:8px;flex-wrap:wrap;overflow:visible}.nav button{flex-direction:row;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}.nav button b{font-size:15px}.app{padding-bottom:30px}}
+
+.receipt{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);margin:10px 0 14px}
+.receipt-head{background:var(--brown);color:#fff;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.receipt-brand{display:flex;align-items:center;gap:10px}
+.receipt-logo{width:38px;height:38px;border-radius:11px;background:var(--pink);display:grid;place-items:center;color:#fff;font-weight:900;font-size:20px}
+.receipt-head h4{margin:0;font-size:16px;letter-spacing:.2px}
+.receipt-head small{color:#f4cbd8;font-size:11px;display:block}
+.receipt-body{padding:16px 18px}
+.receipt-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:12px;padding-bottom:12px;border-bottom:1px dashed var(--line);margin-bottom:12px}
+.receipt-meta div span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.4px}
+.receipt-meta div strong{font-size:13px}
+.receipt-items{width:100%;border-collapse:collapse;font-size:12.5px;min-width:0;margin-bottom:12px}
+.receipt-items th{font-size:10px;text-transform:uppercase;color:var(--muted);padding:6px 4px;border-bottom:1px solid var(--line)}
+.receipt-items td{padding:8px 4px;border-bottom:1px solid #f4ebe3}
+.receipt-items th:last-child,.receipt-items td:last-child,.receipt-items th:nth-child(2),.receipt-items td:nth-child(2),.receipt-items th:nth-child(3),.receipt-items td:nth-child(3){text-align:right}
+.receipt-foot{background:var(--cream);padding:12px 18px;text-align:center;font-size:11.5px;color:var(--brown);border-top:1px solid var(--line)}
+@media print{body{background:#fff}.app,.toast,.sheethead,.receipt-actions{display:none!important}.modal{position:static;background:#fff;padding:0;display:block!important}.sheet{box-shadow:none;max-height:none;width:100%;padding:0;background:#fff}.receipt{box-shadow:none;border:1px solid #ddd}}
+
+.profit-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;background:#e4f5ec;border:1px solid #bfe6d2;color:var(--green);margin:10px 0;font-size:13px;font-weight:700}
+.profit-bar.neg{background:#fff0f0;border-color:#f3c4c4;color:var(--red)}
+.profit-bar strong{font-size:16px}
+.filter-pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.fpill{padding:7px 12px;border-radius:20px;font-size:12px;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.fpill.active{background:var(--pink);border-color:var(--pink);color:#fff}
+.input-act{display:flex;gap:7px;align-items:center}
+.input-act input{flex:1}
+
+.itemcard{background:#fffdfa;border:1px solid var(--line);border-radius:12px;padding:9px;margin:8px 0}
+.itemcard select.itSelect{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--cream);color:var(--brown);font-size:12.5px;font-weight:650;margin-bottom:7px;outline:none}
+.itemcard .lineitem{margin:0}
+.min-hint{font-size:11px;color:var(--muted);margin-top:5px}.min-hint.warn{color:var(--red);font-weight:700}
+
+.bank-hero{background:linear-gradient(135deg,#40251d 0%,#5b3428 100%);color:#fff;border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:15px}
+.bank-hero small{color:#f4cbd8;font-size:11px;letter-spacing:.5px;text-transform:uppercase;display:block}
+.bank-hero .bank-bal{font-size:30px;font-weight:900;margin:8px 0 12px;letter-spacing:-.6px}
+.bank-sub{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#ffffff14;border-radius:13px;padding:10px 12px;font-size:11.5px;margin-bottom:14px}
+.bank-sub span{display:block;color:#f4cbd8;font-size:10px}
+.bank-sub strong{font-size:13px}
+.prog-wrap{background:#ffffff24;border-radius:99px;height:8px;overflow:hidden;margin:6px 0 4px}
+.prog-fill{background:var(--pink);height:100%;border-radius:99px;transition:width .25s}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{background:var(--cream);border:1px solid var(--line);color:var(--brown);padding:6px 10px;border-radius:18px;font-size:11.5px;font-weight:650}
+@media(max-width:700px){.bank-hero .bank-bal{font-size:25px}}
+
+.mkt-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}
+.mkt-card h4{margin:0 0 6px;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mkt-card p{margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.45}
+.trophy-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}
+.trophy-row:last-child{border:0}
+.medal{font-size:18px;min-width:26px;text-align:center}
+
+.gbadge{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;flex-shrink:0}
+.gbadge.m{background:#e3f0ff;color:#1d6fd8;border:1px solid #bfd9fc}
+.gbadge.f{background:#fde4ef;color:#e83f7b;border:1px solid #f7bfd6}
+.gbadge.u{background:var(--cream);color:var(--muted);border:1px solid var(--line)}
+.client-id{display:flex;align-items:center;gap:10px}
+.chart-box{width:100%;overflow:hidden;margin-top:10px}
+.chart-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px;font-size:11.5px}
+.legend-item{display:flex;align-items:center;gap:5px}
+.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+.g-pick{display:flex;align-items:center;gap:10px;margin-top:7px}
+.gdot{width:38px;height:38px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid transparent;transition:transform .15s,box-shadow .15s;background:#fff}
+.gdot.m{background:#e1f5f9;border-color:#bfe8f0}
+.gdot.f{background:#ffe4f0;border-color:#f9bfd9}
+.gdot.active{transform:scale(1.08);box-shadow:0 0 0 3px var(--brown)}
+.gbadge.m{background:#e1f5f9;border:1px solid #bfe8f0}
+.gbadge.f{background:#ffe4f0;border:1px solid #f9bfd9}
 </style>
 </head>
 <body>
 <div class="app">
 <header><div class="top"><div class="brand"><div class="brandmark">C</div><div><h1>Candy Cake</h1><small>MANAGER · GESTION DE LA PÂTISSERIE</small></div></div><div class="head-actions"><button class="backup-pill" id="backupTimer" type="button" onclick="openBackup()" title="Compte à rebours sauvegarde automatique">⏳ 7j 00h</button><button class="btn small secondary" type="button" onclick="openBackup()">Sauvegarde</button></div></div></header>
 <nav class="nav"><div class="navinner">
-<button class="active" data-view="home"><b>⌂</b>Accueil</button><button data-view="orders"><b>＋</b>Commandes</button><button data-view="clients"><b>♙</b>Clients</button><button data-view="finance"><b>◒</b>Finances</button><button data-view="reports"><b>▤</b>Rapports</button>
+<button class="active" data-view="home"><b>⌂</b>Accueil</button><button data-view="orders"><b>＋</b>Commandes</button><button data-view="clients"><b>♙</b>Clients</button><button data-view="inventory"><b>◫</b>Inventaire</button><button data-view="bank"><b>◈</b>Banque</button><button data-view="marketing"><b>✦</b>Marketing</button><button data-view="trophies"><b>♛</b>Trophées</button><button data-view="finance"><b>◒</b>Finances</button><button data-view="reports"><b>▤</b>Rapports</button>
 </div></nav>
 <main>
 <section id="home" class="view active">
@@ -46,7 +114,7 @@ main{padding:20px}.hello{display:flex;justify-content:space-between;align-items:
 <div class="stat"><span>Chiffre d'affaires (mois)</span><strong id="sRevenue">0 F</strong><em>Commandes enregistrées</em></div>
 <div class="stat"><span>Sommes encaissées (mois)</span><strong id="sPaid">0 F</strong><em>Paiements reçus</em></div>
 <div class="stat"><span>Bénéfice estimé (mois)</span><strong id="sProfit">0 F</strong><em>Après coûts saisis</em></div>
-<div class="stat"><span>Clients enregistrés</span><strong id="sClients">0</strong><em>Base clients</em></div>
+<div class="stat" style="cursor:pointer" onclick="showView('bank')"><span>Banque entreprise</span><strong id="sBank">0 F</strong><em>Bénéfices bruts − retraits</em></div>
 </div>
 <div class="panel"><div class="panelhead"><h3>Dernières commandes</h3><button class="btn secondary small" onclick="showView('orders')">Tout voir</button></div><div id="recent"></div></div>
 <div class="panel"><div class="panelhead"><h3>Meilleurs clients du mois</h3><span class="muted">Par montant acheté</span></div><div id="topHome"></div></div>
@@ -55,6 +123,12 @@ main{padding:20px}.hello{display:flex;justify-content:space-between;align-items:
 <section id="orders" class="view">
 <div class="hello"><div><h2>Commandes</h2><p>Enregistre les ventes et leurs coûts de réalisation.</p></div><button class="btn" onclick="openOrder()">+ Ajouter</button></div>
 <input class="search" id="orderSearch" placeholder="Rechercher un client ou une référence…" oninput="renderOrders()">
+<div class="filter-pills" id="orderFilters">
+<button type="button" class="fpill active" data-filter="all" onclick="setOrderFilter('all')">Toutes</button>
+<button type="button" class="fpill" data-filter="unpaid" onclick="setOrderFilter('unpaid')">À encaisser</button>
+<button type="button" class="fpill" data-filter="valid" onclick="setOrderFilter('valid')">Confirmées</button>
+<button type="button" class="fpill" data-filter="cancelled" onclick="setOrderFilter('cancelled')">Annulées</button>
+</div>
 <div class="panel"><div class="panelhead"><h3>Historique des ventes</h3><span class="muted" id="orderCount"></span></div><div id="ordersList"></div></div>
 </section>
 
@@ -62,6 +136,57 @@ main{padding:20px}.hello{display:flex;justify-content:space-between;align-items:
 <div class="hello"><div><h2>Clients</h2><p>Retrouve un client et consulte tout son historique.</p></div><button class="btn" onclick="openClient()">+ Client</button></div>
 <input class="search" id="clientSearch" placeholder="Tape le nom ou le téléphone…" oninput="renderClients()">
 <div class="panel"><div class="panelhead"><h3>Répertoire clients</h3><span class="muted" id="clientCount"></span></div><div id="clientsList"></div></div>
+</section>
+
+<section id="inventory" class="view">
+<div class="hello"><div><h2>Inventaire</h2><p>Ajoute ou modifie tes articles, prix de vente et coûts de réalisation.</p></div><button class="btn" onclick="openCatalogItem()">+ Article</button></div>
+<input class="search" id="catalogSearch" placeholder="Rechercher un article…" oninput="renderCatalog()">
+<div class="panel"><div class="panelhead"><h3>Catalogue des articles</h3><span class="muted" id="catalogCount"></span></div><div id="catalogList"></div></div>
+</section>
+
+<section id="bank" class="view">
+<div class="hello"><div><h2>Banque de l'entreprise</h2><p>Trésorerie calculée à partir des bénéfices bruts, dépôts et retraits.</p></div><button class="btn secondary small" type="button" onclick="openBankGoal()">Objectif réserve</button></div>
+<div class="bank-hero">
+  <small>Solde disponible en banque</small>
+  <div class="bank-bal" id="bBalance">0 F CFA</div>
+  <div class="bank-sub">
+    <div><span>Bénéfices bruts</span><strong id="bGross">0 F CFA</strong></div>
+    <div><span>Dépôts ajoutés</span><strong id="bDeposits">0 F CFA</strong></div>
+    <div><span>Total retiré</span><strong id="bWithdraws">0 F CFA</strong></div>
+  </div>
+  <div id="bGoalBox" style="display:none;margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;font-size:11.5px"><span id="bGoalLabel">Objectif réserve</span><strong id="bGoalPct">0%</strong></div>
+    <div class="prog-wrap"><div class="prog-fill" id="bGoalBar" style="width:0%"></div></div>
+  </div>
+  <div class="actions">
+    <button class="btn" type="button" onclick="openBankTx('withdraw')">− Retirer de l'argent</button>
+    <button class="btn secondary" type="button" onclick="openBankTx('deposit')">+ Ajouter un dépôt</button>
+  </div>
+</div>
+<div class="panel"><div class="panelhead"><h3>Historique des mouvements</h3><span class="muted" id="bankTxCount"></span></div><div id="bankTxList"></div></div>
+</section>
+
+<section id="marketing" class="view">
+<div class="hello"><div><h2>Stratégie Marketing</h2><p>Idées et plans d'action adaptés à ton objectif de banque.</p></div><button class="btn secondary small" type="button" onclick="showView('bank')">Voir l'objectif</button></div>
+<div class="panel" id="mktGoalBox"></div>
+<div id="mktIdeas"></div>
+</section>
+
+<section id="trophies" class="view">
+<div class="hello"><div><h2>Trophées & Récompenses</h2><p>Classement autonome par trimestre (3 mois) ou période au choix.</p></div><div class="filter-pills" style="margin:0"><button type="button" class="fpill active" id="tropBtnList" onclick="setTropView('list')">Liste</button><button type="button" class="fpill" id="tropBtnCharts" onclick="setTropView('charts')">Graphes & Courbes</button></div></div>
+<div class="panel">
+  <div class="panelhead"><h3>Période de classement</h3><span class="pill" id="tropPeriodLabel">Trimestre en cours</span></div>
+  <div class="field" style="margin-top:4px"><label>Choisir la période</label><select id="tropPeriod" onchange="onTropPeriodChange()">
+    <option value="quarter">Trimestre en cours (3 mois auto)</option>
+    <option value="month">Ce mois</option>
+    <option value="year">Cette année</option>
+    <option value="all">Depuis le début</option>
+    <option value="custom">Intervalle personnalisé</option>
+  </select></div>
+  <div class="row" id="tropCustomDates" style="display:none"><div class="field"><label>Du</label><input type="date" id="tropFrom" onchange="renderTrophies()"></div><div class="field"><label>Au</label><input type="date" id="tropTo" onchange="renderTrophies()"></div></div>
+</div>
+<div class="panel"><div class="panelhead"><h3>Meilleurs clients (Achats)</h3><span class="muted">Temps réel</span></div><div id="tropBuyers"></div></div>
+<div class="panel"><div class="panelhead"><h3>Meilleurs ambassadeurs (Recommandations)</h3><span class="muted">Parrainages</span></div><div id="tropReferrers"></div></div>
 </section>
 
 <section id="finance" class="view">
@@ -94,85 +219,766 @@ let db=loadDB();
 let pendingConfirm=null;
 function openConfirmModal(title,message,confirmLabel,onConfirm){pendingConfirm=onConfirm;modal(title,`<p style="margin:12px 0 18px;line-height:1.5">${esc(message)}</p><div class="actions"><button class="btn danger" onclick="runConfirmed()">${esc(confirmLabel)}</button><button class="btn secondary" onclick="closeModal()">Annuler</button></div>`)}
 function runConfirmed(){if(pendingConfirm){let fn=pendingConfirm;pendingConfirm=null;fn()}else{closeModal()}}
-function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||{clients:[],orders:[],expenses:[]}}catch(e){return {clients:[],orders:[],expenses:[]}}}
+function normalizeBankGoal(g){
+  if(typeof g==='number')return {target:g||0,from:'',to:'',label:''};
+  if(g&&typeof g==='object')return {target:Number(g.target)||0,from:g.from||'',to:g.to||'',label:g.label||''};
+  return {target:0,from:'',to:'',label:''};
+}
+function loadDB(){
+  let d={clients:[],orders:[],expenses:[],catalog:[],bankTx:[],bankGoal:{target:0,from:'',to:'',label:''},marketingDone:[]};
+  try{
+    let raw=JSON.parse(localStorage.getItem(KEY));
+    if(raw&&typeof raw==='object'){
+      d.clients=Array.isArray(raw.clients)?raw.clients:[];
+      d.orders=Array.isArray(raw.orders)?raw.orders:[];
+      d.expenses=Array.isArray(raw.expenses)?raw.expenses:[];
+      d.catalog=Array.isArray(raw.catalog)?raw.catalog:[];d.bankTx=Array.isArray(raw.bankTx)?raw.bankTx:[];d.bankGoal=normalizeBankGoal(raw.bankGoal);d.marketingDone=Array.isArray(raw.marketingDone)?raw.marketingDone:[];
+    }
+  }catch(e){}
+  if(!d.catalog.length){
+    try{
+      let oldCat=JSON.parse(localStorage.getItem('candyCakeCatalog_v1')||'{}');
+      Object.values(oldCat).forEach(p=>{if(p&&p.name)d.catalog.push({id:crypto.randomUUID(),name:p.name,price:Number(p.price)||0,cost:Number(p.cost)||0,updated:new Date().toISOString()})});
+    }catch(e){}
+  }
+  return d;
+}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}renderAll()}
 const money=n=>new Intl.NumberFormat('fr-FR').format(Math.round(Number(n)||0))+' F CFA';
 const dateNow=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const timeNow=()=>{let d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 const dateLabel=d=>d?new Date(d+'T12:00:00').toLocaleDateString('fr-FR'):'—';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2500)}
-function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='finance')renderFinance();if(id==='reports')renderReports();if(id==='clients')renderClients();if(id==='orders')renderOrders();window.scrollTo(0,0)}
-function resetHomeScreen(){openConfirmModal('Réinitialiser l’accueil','Réinitialiser l’affichage et nettoyer les éventuelles ventes de clients déjà supprimés ? Les clients et commandes actifs sont conservés.','Réinitialiser',()=>{const validIds=new Set(db.clients.map(c=>c.id));db.orders=db.orders.filter(o=>o.clientId&&validIds.has(o.clientId));const os=document.getElementById('orderSearch'),cs=document.getElementById('clientSearch');if(os)os.value='';if(cs)cs.value='';const cr=document.getElementById('customResult');if(cr)cr.innerHTML='';save();closeModal();showView('home');toast('Accueil réinitialisé.')})}
+let toastTimer=null;
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(()=>x.style.display='none',2600)}
+function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='finance')renderFinance();if(id==='reports')renderReports();if(id==='clients')renderClients();if(id==='orders')renderOrders();if(id==='inventory')renderCatalog();if(id==='bank')renderBank();if(id==='marketing')renderMarketing();if(id==='trophies')renderTrophies();window.scrollTo(0,0)}
+function resetHomeScreen(){openConfirmModal('Réinitialiser l’accueil','Réinitialiser l’affichage et nettoyer les éventuelles ventes de clients déjà supprimés ? Les clients et commandes actifs sont conservés.','Réinitialiser',()=>{const validIds=new Set(db.clients.map(c=>c.id));db.orders=db.orders.filter(o=>o.clientId&&validIds.has(o.clientId));const os=document.getElementById('orderSearch'),cs=document.getElementById('clientSearch'),ks=document.getElementById('catalogSearch');if(os)os.value='';if(cs)cs.value='';if(ks)ks.value='';const cr=document.getElementById('customResult');if(cr)cr.innerHTML='';save();closeModal();showView('home');toast('Accueil réinitialisé.')})}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
 function modal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modal').classList.add('show')}
-function closeModal(){document.getElementById('modal').classList.remove('show')}
+function closeModal(){pendingConfirm=null;document.getElementById('modal').classList.remove('show')}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 function clientName(id){if(id){let c=db.clients.find(c=>c.id===id);if(c)return c.name}return 'Client supprimé'}
 function orderClientName(o){return db.clients.find(c=>c.id===o.clientId)?.name||o.clientNameSnapshot||'Client supprimé'}
 function orderTotal(o){return Number(o.total)||0}function orderCost(o){return (o.items||[]).reduce((s,i)=>s+(Number(i.qty)||0)*(Number(i.cost)||0),0)+Number(o.extraCost||0)}
 function filteredOrders(from,to){return db.orders.filter(o=>(!from||o.date>=from)&&(!to||o.date<=to))}
 function addClientQuick(name,phone=''){let c=db.clients.find(c=>c.name.toLowerCase()===name.trim().toLowerCase());if(c)return c;c={id:crypto.randomUUID(),name:name.trim(),phone,created:dateNow()};db.clients.push(c);return c}
-function openClient(){modal('Ajouter un client',`<div class="field"><label>Nom et prénom *</label><input id="cName" placeholder="Ex. Aïcha Dossou"></div><div class="field"><label>Téléphone</label><input id="cPhone" placeholder="+229…"></div><button class="btn" onclick="saveClient()">Enregistrer le client</button>`)}
-function saveClient(){let n=document.getElementById('cName').value.trim();if(!n)return toast('Saisis le nom du client.');if(db.clients.some(c=>c.name.toLowerCase()===n.toLowerCase()))return toast('Ce client existe déjà.');addClientQuick(n,document.getElementById('cPhone').value.trim());save();closeModal();toast('Client enregistré.')}
-function openOrder(existingId=null){let old=db.orders.find(o=>o.id===existingId);let c=old?db.clients.find(x=>x.id===old.clientId):null;let items=old?.items?.length?old.items.map(it=>({...it,price:it.price??0})): [{name:'',qty:1,price:old?.total??0,cost:0}];modal(old?'Modifier la commande':'Nouvelle commande',`
-<div class="field"><label>Nom du client *</label><input id="oClient" list="clientOptions" placeholder="Tape le nom du client…" value="${esc(c?.name||'')}" oninput="suggestClient(this.value)"><datalist id="clientOptions">${db.clients.map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist><div class="muted" id="clientHint">Un client existant sera automatiquement retrouvé.</div></div>
+function genderSVG(g,size=20){
+  if(g==='M')return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="3.4" fill="#4cc3d9"/><path d="M6.3 10.2C5.2 10.2 4.6 11.4 5.1 12.4L10.6 21.4C11.2 22.4 12.8 22.4 13.4 21.4L18.9 12.4C19.4 11.4 18.8 10.2 17.7 10.2Z" fill="#4cc3d9"/></svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.2" r="3.4" fill="#ff5aa5"/><path d="M10.4 10.4C11.1 9.2 12.9 9.2 13.6 10.4L18.9 19.6C19.5 20.7 18.7 22 17.4 22H6.6C5.3 22 4.5 20.7 5.1 19.6Z" fill="#ff5aa5"/></svg>`;
+}
+function genderBadge(g){
+  if(g==='M')return `<span class="gbadge m" title="Homme">${genderSVG('M',19)}</span>`;
+  if(g==='F')return `<span class="gbadge f" title="Femme">${genderSVG('F',19)}</span>`;
+  return `<span class="gbadge u" title="Non précisé">👤</span>`;
+}
+function openClient(){modal('Ajouter un client',`<div class="field"><label>Nom et prénom *</label><input id="cName" placeholder="Ex. Aïcha Dossou"></div><div class="row"><div class="field"><label>Sexe</label><select id="cGender"><option value="">Non précisé</option><option value="F">Femme (Rose)</option><option value="M">Homme (Bleu)</option></select></div><div class="field"><label>Téléphone</label><input id="cPhone" placeholder="+229…"></div></div><button class="btn" style="width:100%" onclick="saveClient()">Enregistrer le client</button>`)}
+function saveClient(){let n=document.getElementById('cName').value.trim();if(!n)return toast('Saisis le nom du client.');if(db.clients.some(c=>c.name.toLowerCase()===n.toLowerCase()))return toast('Ce client existe déjà.');let c=addClientQuick(n,document.getElementById('cPhone').value.trim());c.gender=document.getElementById('cGender').value;save();closeModal();toast('Client enregistré.')}
+let orderFilter='all';
+function ensureCatalogSeeded(){
+  if(!Array.isArray(db.catalog))db.catalog=[];
+  if(!db.catalog.length&&db.orders.length){
+    db.orders.forEach(o=>learnCatalog(o.items,false));
+    try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
+  }
+}
+function learnCatalog(items,shouldSave=true){
+  if(!Array.isArray(db.catalog))db.catalog=[];
+  (items||[]).forEach(i=>{
+    let nm=(i.name||'').trim();if(!nm)return;
+    let ex=db.catalog.find(p=>p.name.toLowerCase()===nm.toLowerCase());
+    if(ex){ex.price=Number(i.price)||0;ex.cost=Number(i.cost)||0;ex.minQty=Math.max(1,Number(ex.minQty)||1);ex.updated=new Date().toISOString()}
+    else{db.catalog.push({id:crypto.randomUUID(),name:nm,price:Number(i.price)||0,cost:Number(i.cost)||0,minQty:1,updated:new Date().toISOString()})}
+  });
+  if(shouldSave)try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
+}
+function getCatalogOptions(){ensureCatalogSeeded();return [...db.catalog].sort((a,b)=>a.name.localeCompare(b.name))}
+function fillProductFromCatalog(input){
+  let row=input.closest('.lineitem');if(!row)return;
+  ensureCatalogSeeded();
+  let val=input.value.trim().toLowerCase();
+  let match=db.catalog.find(p=>p.name.toLowerCase()===val);
+  let card=input.closest('.itemcard');
+  let sel=card?.querySelector('.itSelect');
+  if(match){
+    if(sel)sel.value=match.id;
+    applyCatalogProduct(card,match);
+  }else{if(sel)sel.value='';updateLive()}
+}
+function renderCatalog(){
+  ensureCatalogSeeded();
+  let q=(document.getElementById('catalogSearch')?.value||'').toLowerCase();
+  let arr=db.catalog.filter(p=>p.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+  setText('catalogCount',arr.length+' article(s)');
+  let el=document.getElementById('catalogList');if(!el)return;
+  el.innerHTML=arr.length?arr.map(p=>{
+    let margin=p.price-p.cost;
+    let pct=p.price>0?Math.round((margin/p.price)*100):0;
+    let minQ=Math.max(1,Number(p.minQty)||1);
+    let bQty=Math.max(1,Number(p.batchQty)||minQ);
+    let costTxt=bQty>1?`${money(p.cost)}/u (${money(p.cost*bQty)} / lot de ${bQty})`:money(p.cost);
+    let minTxt=minQ>1?` · Min. ${minQ} / commande`:'';
+    return `<div class="clientrow"><div><strong>${esc(p.name)}</strong><small>Vente : ${money(p.price)} · Coût : ${costTxt} · Gain : ${money(margin)}/u (${pct}%)${minTxt}</small></div><div class="actions" style="flex-shrink:0"><button class="btn secondary small" onclick="openCatalogItem('${p.id}')">Modifier</button><button class="btn danger small" onclick="deleteCatalogItem('${p.id}')">×</button></div></div>`;
+  }).join(''):'<div class="empty">Aucun article dans l’inventaire. Ajoute un article ou enregistre une commande.</div>';
+}
+function syncCatalogCost(source){
+  let minEl=document.getElementById('catMinQty'),qtyEl=document.getElementById('catCostQty'),unitEl=document.getElementById('catCost'),batchEl=document.getElementById('catBatchCost');
+  if(!unitEl||!batchEl||!qtyEl)return;
+  if(source==='min'&&minEl){
+    let mq=Math.max(1,Math.floor(Number(minEl.value)||1));
+    if(mq>1)qtyEl.value=mq;
+  }
+  let q=Math.max(1,Number(qtyEl.value)||1);
+  if(source==='unit'){
+    let u=Number(unitEl.value)||0;
+    batchEl.value=u>0?Math.round(u*q):'';
+  }else{
+    let b=Number(batchEl.value)||0;
+    unitEl.value=b>0?Math.round((b/q)*100)/100:'';
+  }
+}
+function openCatalogItem(id=null){
+  ensureCatalogSeeded();
+  let p=id?db.catalog.find(x=>x.id===id):null;
+  let minQ=p?Math.max(1,Number(p.minQty)||1):1;
+  let bQty=p?Math.max(1,Number(p.batchQty)||minQ):1;
+  let bCost=p&&p.cost?Math.round(p.cost*bQty):'';
+  modal(p?'Modifier l’article':'Nouvel article (Inventaire)',`
+    <div class="field"><label>Nom de l’article *</label><input id="catName" placeholder="Ex. Croissant, Gâteau au chocolat" value="${esc(p?.name||'')}"></div>
+    <div class="row">
+      <div class="field"><label>Prix de vente unitaire (FCFA) *</label><input id="catPrice" type="number" min="0" placeholder="0" value="${p&&p.price?p.price:''}" onfocus="this.select()"></div>
+      <div class="field"><label>Quantité minimum / commande</label><input id="catMinQty" type="number" min="1" step="1" placeholder="1 (sans min.)" value="${minQ>1?minQ:''}" oninput="syncCatalogCost('min')" onfocus="this.select()"></div>
+    </div>
+    <div class="totalbox" style="margin:10px 0">
+      <div style="font-weight:750;margin-bottom:6px">Coût de réalisation (choisis l'unité ou le lot)</div>
+      <div class="row">
+        <div class="field" style="margin:4px 0"><label>Coût unitaire (FCFA)</label><input id="catCost" type="number" min="0" step="0.01" placeholder="0" value="${p&&p.cost?p.cost:''}" oninput="syncCatalogCost('unit')" onfocus="this.select()"></div>
+        <div class="field" style="margin:4px 0"><label>Ou coût pour le lot (FCFA)</label><input id="catBatchCost" type="number" min="0" placeholder="0" value="${bCost}" oninput="syncCatalogCost('batch')" onfocus="this.select()"></div>
+      </div>
+      <div class="field" style="margin:6px 0 0"><label>Taille du lot pour ce coût (unités)</label><input id="catCostQty" type="number" min="1" step="1" placeholder="1" value="${bQty>1?bQty:''}" oninput="syncCatalogCost('batch')" onfocus="this.select()"><span class="muted">Ex. si le coût saisi correspond à 10 croissants, mets 10 ici : le coût unitaire se calcule automatiquement.</span></div>
+    </div>
+    <button class="btn" style="width:100%" onclick="saveCatalogItem('${p?.id||''}')">Enregistrer dans l’inventaire</button>
+  `);
+}
+function saveCatalogItem(id){
+  ensureCatalogSeeded();
+  let name=document.getElementById('catName').value.trim();
+  let price=Number(document.getElementById('catPrice').value)||0;
+  let cost=Number(document.getElementById('catCost').value)||0;
+  let minQty=Math.max(1,Math.floor(Number(document.getElementById('catMinQty').value)||1));
+  let batchQty=Math.max(1,Math.floor(Number(document.getElementById('catCostQty').value)||minQty));
+  if(!name||price<=0)return toast('Indique un nom et un prix de vente positif.');
+  if(cost<0)return toast('Le coût ne peut pas être négatif.');
+  if(db.catalog.some(x=>x.id!==id&&x.name.toLowerCase()===name.toLowerCase()))return toast('Un article porte déjà ce nom.');
+  if(id){
+    let p=db.catalog.find(x=>x.id===id);
+    if(p){p.name=name;p.price=price;p.cost=cost;p.minQty=minQty;p.batchQty=batchQty;p.updated=new Date().toISOString()}
+  }else{
+    db.catalog.push({id:crypto.randomUUID(),name,price,cost,minQty,batchQty,updated:new Date().toISOString()});
+  }
+  save();closeModal();renderCatalog();toast(id?'Article modifié.':'Article ajouté à l’inventaire.');
+}
+function deleteCatalogItem(id){
+  let p=db.catalog.find(x=>x.id===id);if(!p)return;
+  openConfirmModal('Supprimer l’article',`Supprimer « ${p.name} » de l’inventaire ? Les commandes déjà enregistrées restent intactes.`,'Supprimer',()=>{
+    db.catalog=db.catalog.filter(x=>x.id!==id);save();closeModal();renderCatalog();toast('Article supprimé de l’inventaire.');
+  });
+}
+function fillFullPaid(){let t=Number(document.getElementById('oTotal')?.value||0);let p=document.getElementById('oPaid');if(p){p.value=t;updateLive()}}
+function setOrderFilter(f){orderFilter=f;document.querySelectorAll('#orderFilters .fpill').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));renderOrders()}
+let orderGender='';
+function setOrderGender(g){orderGender=(orderGender===g?'':g);document.getElementById('oGenderM')?.classList.toggle('active',orderGender==='M');document.getElementById('oGenderF')?.classList.toggle('active',orderGender==='F');let lbl=document.getElementById('oGenderLabel');if(lbl)lbl.textContent=orderGender==='M'?'Homme':(orderGender==='F'?'Femme':'Appuie sur bleu ou rose')}
+function openOrder(existingId=null){let old=db.orders.find(o=>o.id===existingId);let c=old?db.clients.find(x=>x.id===old.clientId):null;orderGender=c?.gender||'';let items=old?.items?.length?old.items.map(it=>({...it,price:it.price??0})): [{name:'',qty:1,price:old?.total??0,cost:0}];let catOpts=getCatalogOptions().map(p=>`<option value="${esc(p.name)}">`).join('');modal(old?'Modifier la commande':'Nouvelle commande',`
+<div class="field"><label>Nom du client *</label><input id="oClient" list="clientOptions" placeholder="Tape le nom du client…" value="${esc(c?.name||'')}" oninput="suggestClient(this.value)"><datalist id="clientOptions">${db.clients.map(x=>`<option value="${esc(x.name)}">`).join('')}</datalist>
+<div class="g-pick"><span class="muted" style="font-weight:700">Sexe du client :</span><button type="button" class="gdot m ${c?.gender==='M'?'active':''}" id="oGenderM" onclick="setOrderGender('M')" title="Homme (Bleu)">${genderSVG('M',20)}</button><button type="button" class="gdot f ${c?.gender==='F'?'active':''}" id="oGenderF" onclick="setOrderGender('F')" title="Femme (Rose)">${genderSVG('F',20)}</button><span class="muted" id="oGenderLabel">${c?.gender==='M'?'Homme':(c?.gender==='F'?'Femme':'Appuie sur bleu ou rose')}</span></div>
+<div class="muted" id="clientHint">Un client existant sera automatiquement retrouvé.</div></div>
+<div class="field"><label>Recommandé par (parrain / ambassadeur, facultatif)</label><input id="oReferrer" list="referrerOptions" placeholder="Nom de la personne qui a recommandé ce client…" value="${esc(old?.referrer||'')}"><datalist id="referrerOptions">${getReferrerOptions().map(r=>`<option value="${esc(r)}">`).join('')}</datalist></div>
 <div class="row"><div class="field"><label>Date</label><input type="date" id="oDate" value="${old?.date||dateNow()}"></div><div class="field"><label>Heure</label><input type="time" id="oTime" value="${old?.time||timeNow()}"></div></div>
-<div class="field"><label>Produits / articles</label><p class="muted">Pour chaque produit, indique son prix de vente et ce qu'il a coûté à réaliser. Le total se calcule automatiquement.</p><div id="items">${items.map((it,i)=>itemHTML(it,i)).join('')}</div><button class="btn secondary small" onclick="addItem()">+ Ajouter un produit</button></div>
+<div class="field"><label>Produits / articles</label><p class="muted">Les prix et coûts connus se remplissent automatiquement dès que tu choisis un produit déjà enregistré.</p><datalist id="productCatalog">${catOpts}</datalist><div id="items">${items.map((it,i)=>itemHTML(it,i)).join('')}</div><button class="btn secondary small" type="button" onclick="addItem()">+ Ajouter un produit</button></div>
 <div class="field"><label>Chiffre d'affaires de la commande (FCFA)</label><input type="number" min="0" id="oTotal" value="${old?.total??''}" placeholder="Calculé automatiquement" readonly></div>
-<div class="field"><label>Somme payée maintenant (FCFA)</label><input type="number" min="0" id="oPaid" value="${old?.paid??''}" placeholder="Ex. 15000"></div>
-<div class="field"><label>Autres coûts directs liés à cette commande (FCFA)</label><input type="number" min="0" id="oExtra" value="${old?.extraCost??0}" placeholder="Transport spécifique, livraison…"></div>
+<div class="field"><label>Somme payée maintenant (FCFA)</label><div class="input-act"><input type="number" min="0" id="oPaid" value="${old&&old.paid?old.paid:''}" placeholder="0" onfocus="this.select()"><button class="btn secondary small" type="button" onclick="fillFullPaid()">Tout payé</button></div></div>
+<div class="field"><label>Autres dépenses / coûts liés à cette commande (FCFA)</label><input type="number" min="0" id="oExtra" value="${old?.extraCost??0}" placeholder="Transport spécifique, emballage, livraison…"></div>
+<div class="profit-bar" id="liveProfitBar"><span>Revenu gagné sur la commande</span><strong id="liveProfitTop">0 F CFA</strong></div>
 <div class="field"><label>Statut</label><select id="oStatus"><option value="valid">Commande confirmée</option><option value="cancelled" ${old?.status==='cancelled'?'selected':''}>Annulée</option></select></div>
 <div class="field"><label>Notes (facultatif)</label><textarea id="oNotes" rows="2">${esc(old?.notes||'')}</textarea></div>
-<div class="totalbox"><div><span>Coût des articles saisis</span><strong id="liveCost">0 F CFA</strong></div><div><span>Reste à payer</span><strong id="liveDue">0 F CFA</strong></div></div>
+<div class="totalbox"><div><span>Coût des articles + dépenses</span><strong id="liveCost">0 F CFA</strong></div><div><span>Reste à payer</span><strong id="liveDue">0 F CFA</strong></div><div class="big"><span>Revenu sur la commande</span><strong id="liveProfit">0 F CFA</strong></div></div>
 <button class="btn" style="width:100%" onclick="saveOrder('${old?.id||''}')">Enregistrer la commande</button>`);
 updateLive();
 }
-function itemHTML(it,i){return `<div class="lineitem" style="grid-template-columns:1.2fr .5fr .85fr .85fr auto"><input class="itName" placeholder="Produit" value="${esc(it.name)}"><input class="itQty" type="number" min="0.01" step="0.01" placeholder="Qté" value="${it.qty??1}"><input class="itPrice" type="number" min="0" placeholder="Prix vente" value="${it.price??''}"><input class="itCost" type="number" min="0" placeholder="Coût réalisation" value="${it.cost??0}"><button onclick="this.parentElement.remove();updateLive()">×</button></div>`}
+function applyCatalogProduct(card,p){
+  card.querySelector('.itName').value=p.name;
+  card.querySelector('.itPrice').value=p.price>0?p.price:'';
+  card.querySelector('.itCost').value=p.cost>0?p.cost:'';
+  let minQ=Math.max(1,Number(p.minQty)||1);
+  let qEl=card.querySelector('.itQty');
+  if(qEl&&(Number(qEl.value)||0)<minQ){
+    qEl.value=minQ;
+    if(minQ>1)toast(`Quantité ajustée au minimum (${minQ}) pour ${p.name}.`);
+  }
+  updateLive();
+}
+function pickFromInventory(sel){
+  let card=sel.closest('.itemcard');if(!card)return;
+  let id=sel.value;
+  if(!id){updateLive();return}
+  ensureCatalogSeeded();
+  let p=db.catalog.find(x=>x.id===id);
+  if(!p)return;
+  applyCatalogProduct(card,p);
+}
+function itemHTML(it,i){
+  let opts=getCatalogOptions();
+  let matched=opts.find(p=>p.name.toLowerCase()===(it.name||'').trim().toLowerCase());
+  let selOpts=`<option value="">— Choisir dans l’inventaire (ou saisir ci-dessous) —</option>`+opts.map(p=>{let mq=Math.max(1,Number(p.minQty)||1);return `<option value="${esc(p.id)}" ${matched&&matched.id===p.id?'selected':''}>${esc(p.name)} (${money(p.price)}${mq>1?' · min '+mq:''})</option>`}).join('');
+  return `<div class="itemcard"><select class="itSelect" onchange="pickFromInventory(this)">${selOpts}</select><div class="lineitem" style="grid-template-columns:1.2fr .5fr .85fr .85fr auto"><input class="itName" list="productCatalog" placeholder="Ou saisir un produit…" value="${esc(it.name)}" oninput="fillProductFromCatalog(this)" onchange="fillProductFromCatalog(this)"><input class="itQty" type="number" min="0.01" step="0.01" placeholder="1" value="${it.qty??1}" onfocus="this.select()"><input class="itPrice" type="number" min="0" placeholder="0" value="${it.price?it.price:''}" onfocus="this.select()"><input class="itCost" type="number" min="0" placeholder="0" value="${it.cost?it.cost:''}" onfocus="this.select()"><button type="button" onclick="this.closest('.itemcard').remove();updateLive()">×</button></div><div class="min-hint"></div></div>`;
+}
 function addItem(){document.getElementById('items').insertAdjacentHTML('beforeend',itemHTML({name:'',qty:1,cost:0},0));document.querySelectorAll('#items input').forEach(x=>x.oninput=updateLive)}
-function suggestClient(v){let c=db.clients.find(x=>x.name.toLowerCase()===v.trim().toLowerCase());document.getElementById('clientHint').textContent=c?`Client retrouvé · ${db.orders.filter(o=>o.clientId===c.id&&o.status!=='cancelled').length} commande(s) déjà enregistrée(s).`:'Nouveau nom : une fiche client sera créée automatiquement.'}
+function suggestClient(v){let c=db.clients.find(x=>x.name.toLowerCase()===v.trim().toLowerCase());if(!c){document.getElementById('clientHint').textContent='Nouveau nom : une fiche client sera créée automatiquement.';return}if(c.gender){orderGender='';setOrderGender(c.gender)}let os=db.orders.filter(o=>o.clientId===c.id&&o.status!=='cancelled');let due=os.reduce((s,o)=>s+Math.max(0,o.total-o.paid),0);document.getElementById('clientHint').textContent=`Client retrouvé · ${os.length} commande(s)`+(due>0?` · Reste dû : ${money(due)}`:' · Tout soldé')}
 function currentItems(){return [...document.querySelectorAll('#items .lineitem')].map(x=>({name:x.querySelector('.itName').value.trim(),qty:Number(x.querySelector('.itQty').value)||0,price:Number(x.querySelector('.itPrice').value)||0,cost:Number(x.querySelector('.itCost').value)||0})).filter(x=>x.name)}
-function updateLive(){let its=currentItems(),cost=its.reduce((s,i)=>s+i.qty*i.cost,0)+Number(document.getElementById('oExtra')?.value||0);let total=its.reduce((s,i)=>s+i.qty*i.price,0),paid=Number(document.getElementById('oPaid')?.value||0);let totalInput=document.getElementById('oTotal');if(totalInput)totalInput.value=total||'';let a=document.getElementById('liveCost'),b=document.getElementById('liveDue');if(a)a.textContent=money(cost);if(b)b.textContent=money(Math.max(0,total-paid))}
-function saveOrder(id){let name=document.getElementById('oClient').value.trim(),items=currentItems(),total=items.reduce((s,i)=>s+i.qty*i.price,0),paid=Number(document.getElementById('oPaid').value||0);if(!name||!items.length||total<=0)return toast('Indique le client et au moins un produit avec un prix de vente.');if(items.some(i=>!i.name||i.qty<=0||i.price<0||i.cost<0))return toast('Vérifie les produits, quantités et montants.');if(paid>total)return toast('Le montant payé dépasse le prix de vente.');let c=addClientQuick(name);let obj={id:id||crypto.randomUUID(),clientId:c.id,date:document.getElementById('oDate').value,time:document.getElementById('oTime').value,total,paid,items,extraCost:Number(document.getElementById('oExtra').value)||0,status:document.getElementById('oStatus').value,notes:document.getElementById('oNotes').value.trim(),clientNameSnapshot:name,updated:new Date().toISOString()};if(id){let ix=db.orders.findIndex(o=>o.id===id);db.orders[ix]=obj}else{obj.created=new Date().toISOString();db.orders.push(obj)}save();closeModal();toast(id?'Commande modifiée.':'Commande enregistrée.')}
-function renderOrders(){let q=(document.getElementById('orderSearch')?.value||'').toLowerCase();let arr=[...db.orders].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).filter(o=>orderClientName(o).toLowerCase().includes(q)||o.id.toLowerCase().includes(q));document.getElementById('orderCount').textContent=arr.length+' commande(s)';document.getElementById('ordersList').innerHTML=arr.length?`<div class="tablewrap"><table><thead><tr><th>Date / heure</th><th>Client</th><th>Vente</th><th>Payé</th><th>Bénéfice brut</th><th>Statut</th><th></th></tr></thead><tbody>${arr.map(o=>`<tr><td>${dateLabel(o.date)}<br><small>${esc(o.time)}</small></td><td><strong>${esc(orderClientName(o))}</strong></td><td>${money(o.total)}</td><td>${money(o.paid)}</td><td>${money(o.total-orderCost(o))}</td><td><span class="pill ${o.status==='cancelled'?'orange':'green'}">${o.status==='cancelled'?'Annulée':'Confirmée'}</span></td><td><button class="btn secondary small" onclick="orderDetail('${o.id}')">Voir</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Aucune commande pour le moment.</div>'}
-function orderDetail(id){let o=db.orders.find(x=>x.id===id);modal('Détail de la commande',`<p><strong>${esc(orderClientName(o))}</strong><br><span class="muted">${dateLabel(o.date)} à ${esc(o.time)} · Réf. ${o.id.slice(0,8)}</span></p><div class="totalbox"><div><span>Prix de vente</span><strong>${money(o.total)}</strong></div><div><span>Déjà payé</span><strong>${money(o.paid)}</strong></div><div><span>Reste dû</span><strong>${money(o.total-o.paid)}</strong></div><div><span>Coût de réalisation</span><strong>${money(orderCost(o))}</strong></div><div class="big"><span>Bénéfice brut</span><strong>${money(o.total-orderCost(o))}</strong></div></div><p class="muted">Articles : ${(o.items||[]).map(i=>`${esc(i.name)} (${i.qty} × vente ${money(i.price??0)} / coût ${money(i.cost)})`).join(', ')||'Non détaillés'}<br>Notes : ${esc(o.notes||'—')}</p><div class="actions"><button class="btn" onclick="closeModal();openOrder('${o.id}')">Modifier</button><button class="btn danger" onclick="deleteOrder('${o.id}')">Supprimer</button></div>`)}
-function deleteOrder(id){let o=db.orders.find(x=>x.id===id);if(!o)return;openConfirmModal('Supprimer la commande',`Supprimer définitivement la commande de ${money(o.total)} du ${dateLabel(o.date)} pour ${orderClientName(o)} ? Elle disparaîtra de l’accueil, de la liste des commandes, de tous les historiques clients, des rapports, des exports et de tous les calculs. Cette action est irréversible sauf restauration d’une sauvegarde.`,'Supprimer',()=>{db.orders=db.orders.filter(x=>x.id!==id);save();closeModal();renderAll();
-tickBackup();
-if(backupIntervalId)clearInterval(backupIntervalId);
-backupIntervalId=setInterval(tickBackup,1000);toast('Commande supprimée de tous les historiques et calculs.')})}
-function renderClients(){let q=(document.getElementById('clientSearch')?.value||'').toLowerCase();let arr=db.clients.filter(c=>(c.name+' '+c.phone).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));document.getElementById('clientCount').textContent=arr.length+' client(s)';document.getElementById('clientsList').innerHTML=arr.length?arr.map(c=>{let os=db.orders.filter(o=>o.clientId===c.id&&o.status!=='cancelled');let spent=os.reduce((s,o)=>s+o.total,0);return `<div class="clientrow"><div><strong>${esc(c.name)}</strong><small>${esc(c.phone||'Téléphone non renseigné')} · ${os.length} commande(s)</small></div><div style="text-align:right"><strong>${money(spent)}</strong><br><button class="btn secondary small" onclick="clientDetail('${c.id}')">Historique</button></div></div>`}).join(''):'<div class="empty">Aucun client trouvé.</div>'}
-function clientDetail(id){let c=db.clients.find(x=>x.id===id);if(!c)return;let allOs=db.orders.filter(o=>o.clientId===id).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));let os=allOs.filter(o=>o.status!=='cancelled');let spent=os.reduce((s,o)=>s+o.total,0),profit=os.reduce((s,o)=>s+o.total-orderCost(o),0);modal('Fiche client',`<h2 style="margin:4px 0">${esc(c.name)}</h2><p class="muted">${esc(c.phone||'Téléphone non renseigné')}</p><div class="grid"><div class="stat"><span>Commandes</span><strong>${os.length}</strong></div><div class="stat"><span>Total acheté</span><strong>${money(spent)}</strong></div></div><p class="muted">Bénéfice brut généré : <strong>${money(profit)}</strong><br>Client depuis le ${dateLabel(c.created)}</p><h3>Historique</h3>${allOs.length?allOs.map(o=>{let desc=(o.items||[]).map(i=>i.name).filter(Boolean).join(', ')||o.notes||'Commande';return `<div class="clientrow"><div><strong>${dateLabel(o.date)} · ${esc(o.time)}</strong><small>${esc(desc)}${o.status==='cancelled'?' · Annulée':''}</small></div><div style="text-align:right"><strong style="display:block;margin-bottom:5px">${money(o.total)}</strong><div class="actions" style="justify-content:flex-end;gap:5px"><button class="btn secondary small" onclick="orderDetail('${o.id}')">Voir</button><button class="btn danger small" onclick="deleteOrderFromClient('${o.id}','${c.id}')">Supprimer</button></div></div></div>`}).join(''):'<div class="empty">Aucun achat enregistré.</div>'}<div class="actions" style="margin-top:15px"><button class="btn" onclick="closeModal();openOrderFor('${c.id}')">Nouvelle commande</button><button class="btn secondary" onclick="editClient('${c.id}')">Modifier client</button><button class="btn danger" onclick="deleteClient('${c.id}')">Supprimer la fiche</button></div>`)}
+function checkItemMinHints(){ensureCatalogSeeded();document.querySelectorAll('#items .itemcard').forEach(card=>{let nm=card.querySelector('.itName')?.value.trim().toLowerCase()||'';let q=Number(card.querySelector('.itQty')?.value)||0;let hint=card.querySelector('.min-hint');if(!hint)return;let p=db.catalog.find(x=>x.name.toLowerCase()===nm);let minQ=p?Math.max(1,Number(p.minQty)||1):1;if(minQ>1){if(q<minQ){hint.textContent=`⚠️ Quantité minimum requise : ${minQ} unités`;hint.className='min-hint warn'}else{hint.textContent=`Minimum respecté (dès ${minQ} unités)`;hint.className='min-hint'}}else{hint.textContent='';hint.className='min-hint'}})}
+function updateLive(){checkItemMinHints();let its=currentItems(),cost=its.reduce((s,i)=>s+i.qty*i.cost,0)+Number(document.getElementById('oExtra')?.value||0);let total=its.reduce((s,i)=>s+i.qty*i.price,0),paid=Number(document.getElementById('oPaid')?.value||0);let profit=total-cost;let pct=total>0?Math.round((profit/total)*100):0;let profitLabel=money(profit)+(total>0?` (${pct}%)`:'');let totalInput=document.getElementById('oTotal');if(totalInput)totalInput.value=total||'';let a=document.getElementById('liveCost'),b=document.getElementById('liveDue'),p=document.getElementById('liveProfit'),pt=document.getElementById('liveProfitTop'),bar=document.getElementById('liveProfitBar');if(a)a.textContent=money(cost);if(b)b.textContent=money(Math.max(0,total-paid));if(p){p.textContent=profitLabel;p.style.color=profit<0?'var(--red)':'var(--green)'}if(pt)pt.textContent=profitLabel;if(bar)bar.classList.toggle('neg',profit<0)}
+function saveOrder(id){let name=document.getElementById('oClient').value.trim(),items=currentItems(),total=items.reduce((s,i)=>s+i.qty*i.price,0),paid=Number(document.getElementById('oPaid').value||0);if(!name||!items.length||total<=0)return toast('Indique le client et au moins un produit avec un prix de vente.');if(items.some(i=>!i.name||i.qty<=0||i.price<0||i.cost<0))return toast('Vérifie les produits, quantités et montants.');ensureCatalogSeeded();let badMin=items.find(i=>{let p=db.catalog.find(x=>x.name.toLowerCase()===i.name.toLowerCase());return p&&(Number(p.minQty)||1)>1&&i.qty<Number(p.minQty)});if(badMin){let p=db.catalog.find(x=>x.name.toLowerCase()===badMin.name.toLowerCase());return toast(`Quantité minimum de ${p.minQty} requise pour « ${p.name} ».`)}if(paid>total)return toast('Le montant payé dépasse le prix de vente.');learnCatalog(items);let c=addClientQuick(name);if(orderGender)c.gender=orderGender;let obj={id:id||crypto.randomUUID(),clientId:c.id,date:document.getElementById('oDate').value,time:document.getElementById('oTime').value,total,paid,items,extraCost:Number(document.getElementById('oExtra').value)||0,status:document.getElementById('oStatus').value,notes:document.getElementById('oNotes').value.trim(),referrer:(document.getElementById('oReferrer')?.value||'').trim(),clientNameSnapshot:name,updated:new Date().toISOString()};if(id){let ix=db.orders.findIndex(o=>o.id===id);db.orders[ix]=obj}else{obj.created=new Date().toISOString();db.orders.push(obj)}save();closeModal();toast(id?'Commande modifiée.':'Commande enregistrée.')}
+function renderOrders(){let q=(document.getElementById('orderSearch')?.value||'').toLowerCase();let arr=[...db.orders].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).filter(o=>{let matchQ=orderClientName(o).toLowerCase().includes(q)||o.id.toLowerCase().includes(q);if(!matchQ)return false;if(orderFilter==='unpaid')return o.status!=='cancelled'&&o.paid<o.total;if(orderFilter==='valid')return o.status!=='cancelled';if(orderFilter==='cancelled')return o.status==='cancelled';return true});document.getElementById('orderCount').textContent=arr.length+' commande(s)';document.getElementById('ordersList').innerHTML=arr.length?`<div class="tablewrap"><table><thead><tr><th>Date / heure</th><th>Client</th><th>Vente</th><th>Payé</th><th>Revenu gagné</th><th>Statut</th><th></th></tr></thead><tbody>${arr.map(o=>`<tr><td>${dateLabel(o.date)}<br><small>${esc(o.time)}</small></td><td><strong>${esc(orderClientName(o))}</strong></td><td>${money(o.total)}</td><td>${money(o.paid)}</td><td>${money(o.total-orderCost(o))}</td><td><span class="pill ${o.status==='cancelled'?'orange':'green'}">${o.status==='cancelled'?'Annulée':'Confirmée'}</span></td><td><button class="btn secondary small" onclick="orderDetail('${o.id}')">Voir</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Aucune commande pour ce filtre.</div>'}
+function orderDetail(id){let o=db.orders.find(x=>x.id===id);if(!o)return;let due=Math.max(0,o.total-o.paid);let payBtn=due>0&&o.status!=='cancelled'?`<button class="btn secondary" onclick="markOrderPaid('${o.id}')">Solder (${money(due)})</button>`:'';modal('Détail de la commande',`<p><strong>${esc(orderClientName(o))}</strong><br><span class="muted">${dateLabel(o.date)} à ${esc(o.time)} · Réf. ${o.id.slice(0,8)}</span></p><div class="totalbox"><div><span>Prix de vente</span><strong>${money(o.total)}</strong></div><div><span>Déjà payé</span><strong>${money(o.paid)}</strong></div><div><span>Reste dû</span><strong>${money(due)}</strong></div><div><span>Coût de réalisation</span><strong>${money(orderCost(o))}</strong></div><div class="big"><span>Bénéfice brut</span><strong>${money(o.total-orderCost(o))}</strong></div></div><p class="muted">Articles : ${(o.items||[]).map(i=>`${esc(i.name)} (${i.qty} × vente ${money(i.price??0)} / coût ${money(i.cost)})`).join(', ')||'Non détaillés'}<br>Notes : ${esc(o.notes||'—')}</p><div class="actions">${payBtn}<button class="btn secondary" onclick="openReceipt('${o.id}')">🧾 Reçu</button><button class="btn" onclick="closeModal();openOrder('${o.id}')">Modifier</button><button class="btn danger" onclick="deleteOrder('${o.id}')">Supprimer</button></div>`)}
+function markOrderPaid(id){let o=db.orders.find(x=>x.id===id);if(!o)return;o.paid=o.total;o.updated=new Date().toISOString();save();orderDetail(id);toast('Commande marquée comme soldée.')}
+
+function receiptRef(o){return 'CC-'+(o.id||'').slice(0,8).toUpperCase()}
+function openReceipt(id){
+  let o=db.orders.find(x=>x.id===id);if(!o)return;
+  let c=db.clients.find(x=>x.id===o.clientId);
+  let cname=orderClientName(o);
+  let cphone=c?.phone||'';
+  let due=Math.max(0,o.total-o.paid);
+  let statusTxt=o.status==='cancelled'?'Annulée':(due===0?'Payé':'Reste dû');
+  let statusCls=o.status==='cancelled'?'orange':(due===0?'green':'');
+  let rows=(o.items||[]).map(i=>{
+    let q=Number(i.qty)||0,p=Number(i.price)||0;
+    return `<tr><td>${esc(i.name)}</td><td>${q}</td><td>${money(p)}</td><td><strong>${money(q*p)}</strong></td></tr>`;
+  }).join('')||'<tr><td colspan="4">Commande personnalisée</td></tr>';
+  modal('Reçu de commande',`
+    <div class="receipt" id="receiptPrintArea">
+      <div class="receipt-head">
+        <div class="receipt-brand">
+          <div class="receipt-logo">C</div>
+          <div><h4>Candy Cake</h4><small>REÇU DE COMMANDE · PÂTISSERIE</small></div>
+        </div>
+        <span class="pill ${statusCls}">${statusTxt}</span>
+      </div>
+      <div class="receipt-body">
+        <div class="receipt-meta">
+          <div><span>N° Reçu</span><strong>${esc(receiptRef(o))}</strong></div>
+          <div><span>Date & Heure</span><strong>${dateLabel(o.date)} · ${esc(o.time||'')}</strong></div>
+          <div><span>Client</span><strong>${esc(cname)}</strong></div>
+          <div><span>Téléphone</span><strong>${esc(cphone||'—')}</strong></div>
+        </div>
+        <table class="receipt-items">
+          <thead><tr><th>Article</th><th>Qté</th><th>P.U.</th><th>Total</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div class="totalbox" style="margin:0">
+          <div><span>Total commande</span><strong>${money(o.total)}</strong></div>
+          <div><span>Montant payé</span><strong>${money(o.paid)}</strong></div>
+          <div class="big"><span>Reste à payer</span><strong>${due===0?'0 F CFA (Soldé)':money(due)}</strong></div>
+        </div>
+        ${o.notes?`<p class="muted" style="margin:10px 0 0">Note : ${esc(o.notes)}</p>`:''}
+      </div>
+      <div class="receipt-foot">Merci pour votre confiance ! · <strong>Candy Cake</strong></div>
+    </div>
+    <div class="actions receipt-actions">
+      <button class="btn" type="button" onclick="downloadReceiptImage('${o.id}')">Télécharger (PNG)</button>
+      <button class="btn secondary" type="button" onclick="copyReceiptText('${o.id}')">Copier (WhatsApp)</button>
+      <button class="btn secondary" type="button" onclick="window.print()">Imprimer / PDF</button>
+    </div>
+  `);
+}
+function copyReceiptText(id){
+  let o=db.orders.find(x=>x.id===id);if(!o)return;
+  let due=Math.max(0,o.total-o.paid);
+  let lines=(o.items||[]).map(i=>`- ${i.name} (x${i.qty}) : ${money((Number(i.qty)||0)*(Number(i.price)||0))}`).join('\n');
+  let txt=`🍰 *CANDY CAKE — REÇU DE COMMANDE*\nRéf : ${receiptRef(o)}\nDate : ${dateLabel(o.date)} à ${o.time||''}\nClient : ${orderClientName(o)}\n\n${lines}\n\nTotal : ${money(o.total)}\nPayé : ${money(o.paid)}\nReste à payer : ${due===0?'0 F CFA (Soldé)':money(due)}\n\nMerci pour votre confiance !`;
+  if(navigator.clipboard?.writeText){
+    navigator.clipboard.writeText(txt).then(()=>toast('Reçu copié pour WhatsApp !')).catch(()=>fallbackCopy(txt));
+  }else{fallbackCopy(txt)}
+}
+function fallbackCopy(txt){
+  let ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('Reçu copié !')}catch(e){toast('Copie impossible sur cet appareil.')}
+  document.body.removeChild(ta);
+}
+function downloadReceiptImage(id){
+  let o=db.orders.find(x=>x.id===id);if(!o)return;
+  let c=db.clients.find(x=>x.id===o.clientId);
+  let items=o.items||[];
+  let due=Math.max(0,o.total-o.paid);
+  let scale=2,W=680,rowH=34,H=420+Math.max(1,items.length)*rowH+(o.notes?34:0);
+  let cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;
+  let ctx=cv.getContext('2d');ctx.scale(scale,scale);
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+  // Header brown
+  ctx.fillStyle='#40251d';ctx.fillRect(0,0,W,96);
+  // Pink badge C
+  ctx.fillStyle='#e83f7b';roundRect(ctx,28,24,48,48,14);ctx.fill();
+  ctx.fillStyle='#ffffff';ctx.font='bold 26px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText('C',52,57);
+  ctx.textAlign='left';ctx.font='bold 22px system-ui,sans-serif';ctx.fillText('Candy Cake',90,47);
+  ctx.fillStyle='#f4cbd8';ctx.font='12px system-ui,sans-serif';ctx.fillText('REÇU DE COMMANDE · PÂTISSERIE',90,67);
+  // Status pill
+  let st=o.status==='cancelled'?'ANNULÉE':(due===0?'PAYÉ':'RESTE DÛ');
+  ctx.fillStyle=o.status==='cancelled'?'#fff0d8':(due===0?'#e4f5ec':'#f9d6e3');
+  roundRect(ctx,W-132,32,104,30,15);ctx.fill();
+  ctx.fillStyle=o.status==='cancelled'?'#94621c':(due===0?'#21845b':'#9b2851');
+  ctx.font='bold 12px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText(st,W-80,51);
+  // Meta
+  ctx.textAlign='left';ctx.fillStyle='#8b7d76';ctx.font='bold 11px system-ui,sans-serif';
+  ctx.fillText('N° REÇU',28,128);ctx.fillText('DATE & HEURE',360,128);
+  ctx.fillText('CLIENT',28,172);ctx.fillText('TÉLÉPHONE',360,172);
+  ctx.fillStyle='#40251d';ctx.font='bold 15px system-ui,sans-serif';
+  ctx.fillText(receiptRef(o),28,148);ctx.fillText(dateLabel(o.date)+' · '+(o.time||''),360,148);
+  ctx.fillText(orderClientName(o),28,192);ctx.fillText(c?.phone||'—',360,192);
+  // Divider
+  ctx.strokeStyle='#eadfd5';ctx.beginPath();ctx.moveTo(28,212);ctx.lineTo(W-28,212);ctx.stroke();
+  // Table header
+  let y=236;
+  ctx.fillStyle='#8b7d76';ctx.font='bold 11px system-ui,sans-serif';
+  ctx.fillText('ARTICLE',28,y);ctx.textAlign='right';ctx.fillText('QTÉ',420,y);ctx.fillText('P.U.',530,y);ctx.fillText('TOTAL',W-28,y);
+  y+=12;ctx.beginPath();ctx.moveTo(28,y);ctx.lineTo(W-28,y);ctx.stroke();
+  // Rows
+  items.forEach(i=>{
+    y+=24;let q=Number(i.qty)||0,p=Number(i.price)||0;
+    ctx.textAlign='left';ctx.fillStyle='#40251d';ctx.font='14px system-ui,sans-serif';
+    ctx.fillText(String(i.name).slice(0,34),28,y);
+    ctx.textAlign='right';ctx.fillText(String(q),420,y);ctx.fillText(money(p),530,y);
+    ctx.font='bold 14px system-ui,sans-serif';ctx.fillText(money(q*p),W-28,y);
+    y+=10;ctx.strokeStyle='#f4ebe3';ctx.beginPath();ctx.moveTo(28,y);ctx.lineTo(W-28,y);ctx.stroke();
+  });
+  // Totals box
+  y+=18;ctx.fillStyle='#fff3e5';roundRect(ctx,28,y,W-56,104,14);ctx.fill();
+  ctx.textAlign='left';ctx.fillStyle='#40251d';ctx.font='14px system-ui,sans-serif';
+  ctx.fillText('Total commande',46,y+28);ctx.fillText('Montant payé',46,y+54);
+  ctx.textAlign='right';ctx.font='bold 14px system-ui,sans-serif';
+  ctx.fillText(money(o.total),W-46,y+28);ctx.fillText(money(o.paid),W-46,y+54);
+  ctx.strokeStyle='#e6d5c6';ctx.beginPath();ctx.moveTo(46,y+66);ctx.lineTo(W-46,y+66);ctx.stroke();
+  ctx.textAlign='left';ctx.font='bold 16px system-ui,sans-serif';ctx.fillText('Reste à payer',46,y+90);
+  ctx.textAlign='right';ctx.fillStyle=due===0?'#21845b':'#e83f7b';
+  ctx.fillText(due===0?'0 F CFA (Soldé)':money(due),W-46,y+90);
+  if(o.notes){y+=124;ctx.textAlign='left';ctx.fillStyle='#8b7d76';ctx.font='12px system-ui,sans-serif';ctx.fillText('Note : '+String(o.notes).slice(0,75),28,y)}
+  // Footer
+  ctx.fillStyle='#fff3e5';ctx.fillRect(0,H-46,W,46);
+  ctx.textAlign='center';ctx.fillStyle='#40251d';ctx.font='bold 13px system-ui,sans-serif';
+  ctx.fillText('Merci pour votre confiance ! · Candy Cake',W/2,H-18);
+  cv.toBlob(b=>{if(b)download(b,'recu-'+receiptRef(o).toLowerCase()+'.png');toast('Reçu PNG téléchargé !')},'image/png');
+}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function deleteOrder(id){let o=db.orders.find(x=>x.id===id);if(!o)return;openConfirmModal('Supprimer la commande',`Supprimer définitivement la commande de ${money(o.total)} du ${dateLabel(o.date)} pour ${orderClientName(o)} ? Elle disparaîtra de l’accueil, de la liste des commandes, de tous les historiques clients, des rapports, des exports et de tous les calculs. Cette action est irréversible sauf restauration d’une sauvegarde.`,'Supprimer',()=>{db.orders=db.orders.filter(x=>x.id!==id);save();closeModal();toast('Commande supprimée de tous les historiques et calculs.')})}
+function renderClients(){let q=(document.getElementById('clientSearch')?.value||'').toLowerCase();let arr=db.clients.filter(c=>(c.name+' '+c.phone).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));document.getElementById('clientCount').textContent=arr.length+' client(s)';document.getElementById('clientsList').innerHTML=arr.length?arr.map(c=>{let os=db.orders.filter(o=>o.clientId===c.id&&o.status!=='cancelled');let spent=os.reduce((s,o)=>s+o.total,0);return `<div class="clientrow"><div class="client-id">${genderBadge(c.gender)}<div><strong>${esc(c.name)}</strong><small>${esc(c.phone||'Téléphone non renseigné')} · ${os.length} commande(s)</small></div></div><div style="text-align:right"><strong>${money(spent)}</strong><br><button class="btn secondary small" onclick="clientDetail('${c.id}')">Historique</button></div></div>`}).join(''):'<div class="empty">Aucun client trouvé.</div>'}
+function clientDetail(id){let c=db.clients.find(x=>x.id===id);if(!c)return;let allOs=db.orders.filter(o=>o.clientId===id).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));let os=allOs.filter(o=>o.status!=='cancelled');let spent=os.reduce((s,o)=>s+o.total,0),profit=os.reduce((s,o)=>s+o.total-orderCost(o),0);modal('Fiche client',`<div class="client-id" style="margin:6px 0 4px">${genderBadge(c.gender)}<div><h2 style="margin:0">${esc(c.name)}</h2><p class="muted" style="margin:2px 0 0">${esc(c.phone||'Téléphone non renseigné')}</p></div></div><div class="grid"><div class="stat"><span>Commandes</span><strong>${os.length}</strong></div><div class="stat"><span>Total acheté</span><strong>${money(spent)}</strong></div></div><p class="muted">Bénéfice brut généré : <strong>${money(profit)}</strong><br>Client depuis le ${dateLabel(c.created)}</p><h3>Historique</h3>${allOs.length?allOs.map(o=>{let desc=(o.items||[]).map(i=>i.name).filter(Boolean).join(', ')||o.notes||'Commande';return `<div class="clientrow"><div><strong>${dateLabel(o.date)} · ${esc(o.time)}</strong><small>${esc(desc)}${o.status==='cancelled'?' · Annulée':''}</small></div><div style="text-align:right"><strong style="display:block;margin-bottom:5px">${money(o.total)}</strong><div class="actions" style="justify-content:flex-end;gap:5px"><button class="btn secondary small" onclick="openReceipt('${o.id}')">Reçu</button><button class="btn secondary small" onclick="orderDetail('${o.id}')">Voir</button><button class="btn danger small" onclick="deleteOrderFromClient('${o.id}','${c.id}')">Supprimer</button></div></div></div>`}).join(''):'<div class="empty">Aucun achat enregistré.</div>'}<div class="actions" style="margin-top:15px"><button class="btn" onclick="closeModal();openOrderFor('${c.id}')">Nouvelle commande</button><button class="btn secondary" onclick="editClient('${c.id}')">Modifier client</button><button class="btn danger" onclick="deleteClient('${c.id}')">Supprimer la fiche</button></div>`)}
 function deleteOrderFromClient(orderId,clientId){let o=db.orders.find(x=>x.id===orderId);if(!o)return;openConfirmModal('Supprimer cette commande',`Supprimer définitivement cette commande de ${money(o.total)} du ${dateLabel(o.date)} ? Elle disparaîtra totalement de toutes les statistiques et des données calculées.`,'Supprimer',()=>{db.orders=db.orders.filter(x=>x.id!==orderId);save();clientDetail(clientId);toast('Commande supprimée définitivement.')})}
 function deleteClient(id){let c=db.clients.find(x=>x.id===id);if(!c)return;let linked=db.orders.filter(o=>o.clientId===id);openConfirmModal('Supprimer la fiche client',`Supprimer définitivement la fiche de ${c.name} ainsi que ses ${linked.length} commande(s) associée(s) ? Ils disparaîtront totalement de l’accueil, des historiques et de tous les calculs.`,'Supprimer',()=>{db.orders=db.orders.filter(o=>o.clientId!==id);db.clients=db.clients.filter(x=>x.id!==id);save();closeModal();toast('Fiche client et ventes associées supprimées.')})}
 function openOrderFor(id){openOrder();document.getElementById('oClient').value=clientName(id);suggestClient(clientName(id))}
-function editClient(id){let c=db.clients.find(x=>x.id===id);modal('Modifier le client',`<div class="field"><label>Nom</label><input id="ecName" value="${esc(c.name)}"></div><div class="field"><label>Téléphone</label><input id="ecPhone" value="${esc(c.phone||'')}"></div><button class="btn" onclick="saveEditedClient('${c.id}')">Enregistrer</button>`)}
-function saveEditedClient(id){let c=db.clients.find(x=>x.id===id);if(!c)return;let n=document.getElementById('ecName').value.trim();if(!n)return toast('Nom obligatoire');c.name=n;c.phone=document.getElementById('ecPhone').value.trim();save();closeModal();toast('Fiche modifiée.')}
-function openExpense(){modal('Ajouter une charge générale',`<div class="field"><label>Libellé *</label><input id="eName" placeholder="Ex. Électricité, loyer, transport…"></div><div class="row"><div class="field"><label>Montant (FCFA) *</label><input id="eAmount" type="number" min="0"></div><div class="field"><label>Date</label><input id="eDate" type="date" value="${dateNow()}"></div></div><button class="btn" onclick="saveExpense()">Enregistrer la charge</button>`)}
-function saveExpense(){let name=document.getElementById('eName').value.trim(),amount=Number(document.getElementById('eAmount').value);if(!name||!amount)return toast('Libellé et montant obligatoires.');db.expenses.push({id:crypto.randomUUID(),name,amount,date:document.getElementById('eDate').value});save();closeModal();toast('Charge enregistrée.')}
-function renderFinance(){let from=document.getElementById('finFrom')?.value||dateNow().slice(0,7)+'-01',to=document.getElementById('finTo')?.value||dateNow();let os=filteredOrders(from,to).filter(o=>o.status!=='cancelled'),ex=db.expenses.filter(e=>e.date>=from&&e.date<=to);let rev=os.reduce((s,o)=>s+o.total,0),paid=os.reduce((s,o)=>s+o.paid,0),direct=os.reduce((s,o)=>s+orderCost(o),0),charges=ex.reduce((s,e)=>s+e.amount,0),profit=rev-direct-charges;setText('fRevenue',money(rev));setText('fPaid',money(paid));setText('fDue',money(rev-paid));setText('fCosts',money(direct+charges));setText('fRev2',money(rev));setText('fDirect',money(direct));setText('fExpenses',money(charges));setText('fProfit',money(profit));document.getElementById('expenseList').innerHTML=ex.length?ex.map(e=>`<div class="clientrow"><div><strong>${esc(e.name)}</strong><small>${dateLabel(e.date)}</small></div><strong>${money(e.amount)}</strong></div>`).join(''):'<div class="empty">Aucune charge sur cette période.</div>'}
+function editClient(id){let c=db.clients.find(x=>x.id===id);if(!c)return;modal('Modifier le client',`<div class="field"><label>Nom</label><input id="ecName" value="${esc(c.name)}"></div><div class="row"><div class="field"><label>Sexe</label><select id="ecGender"><option value="">Non précisé</option><option value="F" ${c.gender==='F'?'selected':''}>Femme (Rose)</option><option value="M" ${c.gender==='M'?'selected':''}>Homme (Bleu)</option></select></div><div class="field"><label>Téléphone</label><input id="ecPhone" value="${esc(c.phone||'')}"></div></div><button class="btn" style="width:100%" onclick="saveEditedClient('${c.id}')">Enregistrer</button>`)}
+function saveEditedClient(id){let c=db.clients.find(x=>x.id===id);if(!c)return;let n=document.getElementById('ecName').value.trim();if(!n)return toast('Nom obligatoire');if(db.clients.some(x=>x.id!==id&&x.name.toLowerCase()===n.toLowerCase()))return toast('Un autre client porte déjà ce nom.');c.name=n;c.gender=document.getElementById('ecGender').value;c.phone=document.getElementById('ecPhone').value.trim();save();closeModal();toast('Fiche modifiée.')}
+function openExpense(){modal('Ajouter une charge générale',`<div class="field"><label>Libellé *</label><input id="eName" placeholder="Ex. Électricité, loyer, transport…"></div><div class="row"><div class="field"><label>Montant (FCFA) *</label><input id="eAmount" type="number" min="0" placeholder="0" onfocus="this.select()"></div><div class="field"><label>Date</label><input id="eDate" type="date" value="${dateNow()}"></div></div><button class="btn" onclick="saveExpense()">Enregistrer la charge</button>`)}
+function saveExpense(){let name=document.getElementById('eName').value.trim(),amount=Number(document.getElementById('eAmount').value);if(!name||!(amount>0))return toast('Libellé et montant positif obligatoires.');db.expenses.push({id:crypto.randomUUID(),name,amount,date:document.getElementById('eDate').value||dateNow()});save();closeModal();toast('Charge enregistrée.')}
+function deleteExpense(id){let e=db.expenses.find(x=>x.id===id);if(!e)return;openConfirmModal('Supprimer la charge',`Supprimer définitivement la charge « ${e.name} » (${money(e.amount)}) ?`,'Supprimer',()=>{db.expenses=db.expenses.filter(x=>x.id!==id);save();closeModal();toast('Charge supprimée.')})}
+
+function bankStats(){
+  let gross=db.orders.filter(o=>o.status!=='cancelled').reduce((s,o)=>s+(Number(o.total)-orderCost(o)),0);
+  let txs=Array.isArray(db.bankTx)?db.bankTx:[];
+  let deposits=txs.filter(t=>t.type==='deposit').reduce((s,t)=>s+(Number(t.amount)||0),0);
+  let withdraws=txs.filter(t=>t.type==='withdraw').reduce((s,t)=>s+(Number(t.amount)||0),0);
+  return {gross,deposits,withdraws,balance:gross+deposits-withdraws};
+}
+function renderBank(){
+  let st=bankStats();
+  setText('bBalance',money(st.balance));
+  setText('bGross',money(st.gross));
+  setText('bDeposits',money(st.deposits));
+  setText('bWithdraws',money(st.withdraws));
+  let gBox=document.getElementById('bGoalBox');
+  let gp=bankGoalProgress();
+  if(gBox){
+    if(gp.target>0){
+      gBox.style.display='block';
+      let pTxt=gp.from&&gp.to?` (${dateLabel(gp.from)} → ${dateLabel(gp.to)})`:'';
+      let titleTxt=(gp.label||'Objectif revenus')+pTxt;
+      setText('bGoalLabel',`${titleTxt} · Réalisé : ${money(gp.earned)} · Reste : ${money(gp.remaining)}`);
+      setText('bGoalPct',`${gp.pct}%`);
+      let bar=document.getElementById('bGoalBar');if(bar)bar.style.width=gp.pct+'%';
+    }else{gBox.style.display='none'}
+  }
+  let txs=[...(db.bankTx||[])].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  setText('bankTxCount',txs.length+' opération(s)');
+  let el=document.getElementById('bankTxList');if(!el)return;
+  el.innerHTML=txs.length?txs.map(t=>{
+    let isW=t.type==='withdraw';
+    return `<div class="clientrow"><div><strong>${esc(t.label)}</strong><small>${dateLabel(t.date)} · ${esc(t.time||'')}${t.note?' · '+esc(t.note):''}</small></div><div class="actions" style="align-items:center"><strong style="color:${isW?'var(--red)':'var(--green)'}">${isW?'−':'+'} ${money(t.amount)}</strong><button class="btn danger small" onclick="deleteBankTx('${t.id}')">×</button></div></div>`;
+  }).join(''):'<div class="empty">Aucun retrait ni dépôt enregistré pour le moment.</div>';
+}
+function openBankTx(type){
+  let st=bankStats();
+  let isW=type==='withdraw';
+  let chips=isW?['Besoin personnel','Réinvestissement','Achat ingrédients','Transport / Imprévu']:['Apport capital','Fond de caisse','Autre dépôt'];
+  modal(isW?'Retirer de la banque':'Ajouter un dépôt',`
+    <div class="totalbox" style="margin-top:4px">
+      <div><span>Solde actuel en banque</span><strong>${money(st.balance)}</strong></div>
+      <div><span>Solde après opération</span><strong id="bankPreviewBal">${money(st.balance)}</strong></div>
+    </div>
+    <div class="field"><label>Montant (FCFA) *</label><input id="bkAmount" type="number" min="1" placeholder="0" oninput="previewBankTx('${type}',${st.balance})" onfocus="this.select()"></div>
+    <div class="field"><label>Motif *</label><input id="bkLabel" placeholder="${isW?'Ex. Besoin personnel, achat matériel…':'Ex. Apport personnel'}">
+      <div class="chip-row">${chips.map(c=>`<button type="button" class="chip" onclick="document.getElementById('bkLabel').value='${c.replace(/'/g,"\\'")}'">${c}</button>`).join('')}</div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Date</label><input id="bkDate" type="date" value="${dateNow()}"></div>
+      <div class="field"><label>Note (facultatif)</label><input id="bkNote" placeholder="Précision…"></div>
+    </div>
+    <button class="btn" style="width:100%" onclick="saveBankTx('${type}')">${isW?'Confirmer le retrait':'Confirmer le dépôt'}</button>
+  `);
+}
+function previewBankTx(type,bal){
+  let amt=Number(document.getElementById('bkAmount')?.value)||0;
+  let after=type==='withdraw'?(bal-amt):(bal+amt);
+  let el=document.getElementById('bankPreviewBal');
+  if(el){el.textContent=money(after);el.style.color=after<0?'var(--red)':'var(--green)'}
+}
+function saveBankTx(type){
+  let amt=Number(document.getElementById('bkAmount').value)||0;
+  let label=document.getElementById('bkLabel').value.trim();
+  if(!(amt>0)||!label)return toast('Indique un montant positif et un motif.');
+  let st=bankStats();
+  if(type==='withdraw'&&amt>st.balance)return toast(`Solde insuffisant : tu disposes de ${money(st.balance)} en banque.`);
+  if(!Array.isArray(db.bankTx))db.bankTx=[];
+  db.bankTx.push({id:crypto.randomUUID(),type,amount:amt,label,date:document.getElementById('bkDate').value||dateNow(),time:timeNow(),note:document.getElementById('bkNote').value.trim()});
+  save();closeModal();renderBank();toast(type==='withdraw'?'Retrait enregistré. Solde mis à jour.':'Dépôt ajouté à la banque.');
+}
+function deleteBankTx(id){
+  let t=(db.bankTx||[]).find(x=>x.id===id);if(!t)return;
+  openConfirmModal('Annuler cette opération',`Supprimer « ${t.label} » (${money(t.amount)}) ? Le solde de la banque sera recalculé automatiquement.`,'Supprimer',()=>{
+    db.bankTx=db.bankTx.filter(x=>x.id!==id);save();closeModal();renderBank();toast('Opération supprimée. Solde recalculé.');
+  });
+}
+function bankGoalProgress(){
+  let g=normalizeBankGoal(db.bankGoal);
+  let target=Number(g.target)||0;
+  let from=g.from||'',to=g.to||'';
+  let earned=db.orders.filter(o=>o.status!=='cancelled'&&(!from||o.date>=from)&&(!to||o.date<=to)).reduce((s,o)=>s+(Number(o.total)-orderCost(o)),0);
+  let remaining=Math.max(0,target-earned);
+  let pct=target>0?Math.max(0,Math.min(100,Math.round((earned/target)*100))):0;
+  let daysLeft=0;
+  if(to){
+    let diff=new Date(to+'T23:59:59').getTime()-Date.now();
+    daysLeft=Math.max(1,Math.ceil(diff/86400000));
+  }
+  return {target,from,to,label:g.label,earned,remaining,pct,daysLeft};
+}
+function openBankGoal(){
+  let g=normalizeBankGoal(db.bankGoal);
+  let defFrom=g.from||(dateNow().slice(0,7)+'-01');
+  let now=new Date(),lastDay=new Date(now.getFullYear(),now.getMonth()+1,0);
+  let defTo=g.to||(lastDay.getFullYear()+'-'+String(lastDay.getMonth()+1).padStart(2,'0')+'-'+String(lastDay.getDate()).padStart(2,'0'));
+  modal('Objectif de revenus (Banque)',`
+    <div class="field"><label>Revenu / bénéfice brut à atteindre (FCFA) *</label><input id="bkGoal" type="number" min="0" placeholder="0" value="${g.target?g.target:''}" onfocus="this.select()"></div>
+    <div class="row">
+      <div class="field"><label>Du</label><input id="bkGoalFrom" type="date" value="${esc(defFrom)}"></div>
+      <div class="field"><label>Au</label><input id="bkGoalTo" type="date" value="${esc(defTo)}"></div>
+    </div>
+    <div class="field"><label>Nom de l'objectif (facultatif)</label><input id="bkGoalLabel" placeholder="Ex. Nouveau four, Objectif décembre…" value="${esc(g.label||'')}"></div>
+    <button class="btn" style="width:100%" onclick="saveBankGoal()">Enregistrer l'objectif</button>
+  `);
+}
+function saveBankGoal(){
+  let target=Number(document.getElementById('bkGoal').value)||0;
+  let from=document.getElementById('bkGoalFrom').value;
+  let to=document.getElementById('bkGoalTo').value;
+  if(target>0&&from&&to&&from>to)return toast('La date de début doit précéder la date de fin.');
+  db.bankGoal={target,from,to,label:document.getElementById('bkGoalLabel').value.trim()};
+  save();closeModal();renderBank();toast('Objectif de période enregistré.');
+}
+function getReferrerOptions(){
+  let set=new Set();
+  db.clients.forEach(c=>{if(c.name)set.add(c.name)});
+  db.orders.forEach(o=>{if(o.referrer)set.add(o.referrer)});
+  return [...set].sort((a,b)=>a.localeCompare(b));
+}
+function renderMarketing(){
+  let gp=bankGoalProgress();
+  let box=document.getElementById('mktGoalBox'),list=document.getElementById('mktIdeas');
+  if(!box||!list)return;
+  if(gp.target<=0){
+    box.innerHTML=`<div class="panelhead"><h3>Objectif requis</h3><button class="btn small" type="button" onclick="openBankGoal()">Fixer un objectif</button></div><p class="muted" style="margin:0">Les stratégies et challenges marketing sont générés automatiquement dès qu'un objectif de revenus est fixé dans <strong>Banque</strong>. Fixe ton objectif et ta période pour débloquer ton plan d'attaque personnalisé.</p>`;
+    list.innerHTML='';
+    return;
+  }
+  ensureCatalogSeeded();
+  let validOs=db.orders.filter(o=>o.status!=='cancelled');
+  let avgOrder=validOs.length?Math.round(validOs.reduce((s,o)=>s+o.total,0)/validOs.length):15000;
+  let avgProfit=validOs.length?Math.round(validOs.reduce((s,o)=>s+(o.total-orderCost(o)),0)/validOs.length):5000;
+  let bestProd=[...db.catalog].sort((a,b)=>(b.price-b.cost)-(a.price-a.cost))[0];
+  let volProd=[...db.catalog].find(p=>(Number(p.minQty)||1)>1)||[...db.catalog].sort((a,b)=>a.price-b.price)[0];
+  let buyerMap={};
+  validOs.forEach(o=>{let nm=orderClientName(o);buyerMap[nm]=(buyerMap[nm]||0)+o.total});
+  let topBuyer=Object.entries(buyerMap).sort((a,b)=>b[1]-a[1])[0]?.[0]||'tes meilleurs clients';
+  let unpaid=validOs.filter(o=>o.paid<o.total);
+  let unpaidSum=unpaid.reduce((s,o)=>s+(o.total-o.paid),0);
+  let perDay=gp.daysLeft>0?Math.ceil(gp.remaining/gp.daysLeft):gp.remaining;
+  let ordersNeeded=Math.max(1,Math.ceil(gp.remaining/Math.max(1,avgProfit)));
+  let doubledOrdersNeeded=Math.max(1,Math.ceil(ordersNeeded/2));
+  let bName=bestProd?bestProd.name:'ton produit phare';
+  let bMargin=bestProd?Math.max(1,bestProd.price-bestProd.cost):avgProfit;
+  let bUnits=Math.max(1,Math.ceil(gp.remaining/bMargin));
+  let paceTag=gp.remaining===0?'Objectif atteint !':(gp.daysLeft<=7?'Sprint final':(gp.daysLeft<=21?'Accélération':'Croissance'));
+
+  box.innerHTML=`<div class="panelhead"><h3>Cap sur « ${esc(gp.label||'Objectif Banque')} »</h3><span class="pill ${gp.remaining===0?'green':''}">${gp.pct}% · ${paceTag}</span></div>
+    <div class="totalbox" style="margin:0">
+      <div><span>Objectif fixé</span><strong>${money(gp.target)}</strong></div>
+      <div><span>Bénéfice brut déjà réalisé</span><strong>${money(gp.earned)}</strong></div>
+      <div class="big"><span>Reste à générer${gp.daysLeft?` (${gp.daysLeft} j restants)`:''}</span><strong>${money(gp.remaining)}</strong></div>
+    </div>
+    ${gp.remaining>0?`<p class="muted" style="margin:10px 0 0">Rythme visé : <strong>${money(perDay)} / jour</strong> · Soit <strong>${ordersNeeded} commandes</strong> habituelles, ou seulement <strong>${doubledOrdersNeeded} commandes doublées</strong> (ou ${bUnits} × ${esc(bName)}).</p>`:'<p class="muted" style="margin:10px 0 0">Bravo, ton objectif de période est atteint ! Tu peux fixer un nouvel objectif supérieur dans Banque.</p>'}`;
+
+  if(gp.remaining===0){list.innerHTML='';return}
+
+  let ideas=[
+    {
+      id:'double_basket',
+      tag:'Panier ×2',
+      title:`Challenge « Doubler la commande » autour de ${bName}`,
+      desc:`Au lieu de baisser tes prix, fais passer le panier moyen de ${money(avgOrder)} à ${money(avgOrder*2)} en proposant un coffret Duo / Famille ou une présentation événementielle prête à offrir. Tu réduis l'effort de ${ordersNeeded} à ${doubledOrdersNeeded} commandes pour atteindre tes ${money(gp.target)}.`,
+      msg:`✨ *Édition Spéciale Candy Cake* ✨\nPour vos moments en famille ou entre amis, commandez notre format *Duo / Événement* avec ${bName} et ses accompagnements dans un coffret prêt à offrir ! Quantités limitées cette semaine.`
+    },
+    {
+      id:'ambassador_challenge',
+      tag:'Bouche-à-oreille',
+      title:`Challenge Ambassadeur : faire attirer de nouveaux clients par ${topBuyer}`,
+      desc:`Transforme tes meilleurs acheteurs en recruteurs sans aucune réduction : celui qui ramène le plus de nouvelles commandes (suivi dans Trophées) gagne le statut VIP, une livraison prioritaire ou une création dégustation offerte sur sa prochaine commande.`,
+      msg:`🏆 *Challenge Ambassadeur Candy Cake* 🏆\nFaites découvrir nos pâtisseries à vos proches ! Le meilleur ambassadeur du trimestre reçoit le Trophée VIP Candy Cake avec une surprise dégustation exclusive offerte lors de sa prochaine commande.`
+    },
+    {
+      id:'scarcity_drop',
+      tag:gp.daysLeft<=7?'Sprint':'Exclusivité',
+      title:`Défi Série Limitée (${Math.min(25,Math.max(6,bUnits))} places) en précommande`,
+      desc:`Pour générer ${money(perDay)}/jour sans brader tes prix, lance une fournée spéciale sur réservation${volProd?` (ex. ${volProd.name} dès ${Math.max(1,Number(volProd.minQty)||1)} unités)`:''} avec un nombre de places limité et clôture des commandes 24h avant.`,
+      msg:`⏳ *Fournée Limitée Candy Cake* ⏳\nNous ouvrons uniquement ${Math.min(25,Math.max(6,bUnits))} réservations pour notre prochaine fournée artisanale ! Réservez votre part dès maintenant avant la clôture.`
+    },
+    {
+      id:'vip_event',
+      tag:'Fidélité',
+      title:'Challenge « Événements & Bureau » auprès de tes clients fidèles',
+      desc:`Contacte directement tes clients réguliers (comme ${topBuyer}) pour leurs anniversaires, réunions de bureau ou week-ends : une seule commande groupée rapporte souvent 2 à 3 fois le bénéfice d'une commande simple.`,
+      msg:`🎂 *Vos événements avec Candy Cake* 🎂\nUn anniversaire, une réunion au bureau ou un moment en famille prévu bientôt ? Commandez votre gâteau et vos douceurs sur mesure pour marquer le coup !`
+    }
+  ];
+  if(unpaidSum>0){
+    ideas.unshift({
+      id:'collect_due',
+      tag:'Trésorerie',
+      title:`Récupérer les ${money(unpaidSum)} en attente sur ${unpaid.length} commande(s)`,
+      desc:`Avant même de chercher de nouvelles ventes, l'encaissement de ces ${unpaid.length} commande(s) déjà livrées ou confirmées sécurise ta trésorerie immédiatement.`,
+      msg:`Bonjour ! Merci encore pour votre confiance chez *Candy Cake* 🍰. Sauf erreur, un solde reste en attente sur votre commande : faites-moi signe dès que vous souhaitez finaliser. Belle journée !`
+    });
+  }
+  let doneSet=new Set(db.marketingDone||[]);
+  list.innerHTML=ideas.map(it=>{
+    let isDone=doneSet.has(it.id);
+    return `<div class="mkt-card"><h4><span>${esc(it.title)}</span><span class="pill ${isDone?'green':''}">${isDone?'En cours / Fait':esc(it.tag)}</span></h4><p>${esc(it.desc)}</p><div class="actions"><button class="btn small" type="button" onclick="copyMktMsg('${it.id}')">Copier message WhatsApp</button><button class="btn secondary small" type="button" onclick="toggleMktDone('${it.id}')">${isDone?'Réactiver':'Marquer appliqué'}</button></div></div>`;
+  }).join('');
+  window._mktMsgs=Object.fromEntries(ideas.map(i=>[i.id,i.msg]));
+}
+function copyMktMsg(id){
+  let txt=window._mktMsgs?.[id];if(!txt)return;
+  if(navigator.clipboard?.writeText){navigator.clipboard.writeText(txt).then(()=>toast('Message marketing copié !')).catch(()=>fallbackCopy(txt))}else{fallbackCopy(txt)}
+}
+function toggleMktDone(id){
+  if(!Array.isArray(db.marketingDone))db.marketingDone=[];
+  if(db.marketingDone.includes(id))db.marketingDone=db.marketingDone.filter(x=>x!==id);else db.marketingDone.push(id);
+  save();renderMarketing();
+}
+let tropView='list';
+function setTropView(v){
+  tropView=v;
+  document.getElementById('tropBtnList')?.classList.toggle('active',v==='list');
+  document.getElementById('tropBtnCharts')?.classList.toggle('active',v==='charts');
+  renderTrophies();
+}
+function onTropPeriodChange(){
+  let p=document.getElementById('tropPeriod')?.value;
+  let box=document.getElementById('tropCustomDates');
+  if(box)box.style.display=p==='custom'?'grid':'none';
+  renderTrophies();
+}
+function trophyRange(){
+  let p=document.getElementById('tropPeriod')?.value||'quarter';
+  let now=new Date(),y=now.getFullYear(),m=now.getMonth();
+  let pad=n=>String(n).padStart(2,'0');
+  let fmt=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  if(p==='quarter'){
+    let qStartMonth=Math.floor(m/3)*3;
+    let s=new Date(y,qStartMonth,1),e=new Date(y,qStartMonth+3,0);
+    return {from:fmt(s),to:fmt(e),label:`Trimestre T${Math.floor(m/3)+1} ${y}`};
+  }
+  if(p==='month'){return {from:`${y}-${pad(m+1)}-01`,to:dateNow(),label:'Ce mois'}}
+  if(p==='year'){return {from:`${y}-01-01`,to:dateNow(),label:`Année ${y}`}}
+  if(p==='custom'){
+    let f=document.getElementById('tropFrom')?.value||'',t=document.getElementById('tropTo')?.value||'';
+    return {from:f,to:t,label:(f&&t)?`${dateLabel(f)} → ${dateLabel(t)}`:'Période libre'};
+  }
+  return {from:'',to:'',label:'Depuis le début'};
+}
+function renderBarSVG(items,valKey,valFmt){
+  if(!items.length)return '<div class="empty">Pas encore de données pour le graphique.</div>';
+  let top=items.slice(0,6);
+  let max=Math.max(1,...top.map(x=>x[valKey]||0));
+  let rowH=36,W=560,H=top.length*rowH+12;
+  let colors=['#e83f7b','#40251d','#21845b','#1d6fd8','#d97706','#8b7d76'];
+  let bars=top.map((x,i)=>{
+    let y=i*rowH+8;
+    let w=Math.max(8,Math.round(((x[valKey]||0)/max)*270));
+    let col=colors[i%colors.length];
+    return `<text x="4" y="${y+16}" font-size="12" font-weight="700" fill="#40251d">${esc(String(x.name).slice(0,18))}</text><rect x="155" y="${y+4}" width="${w}" height="18" rx="6" fill="${col}"/><text x="${162+w}" y="${y+17}" font-size="11.5" font-weight="700" fill="#40251d">${esc(valFmt(x[valKey]))}</text>`;
+  }).join('');
+  return `<div class="chart-box"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${bars}</svg></div>`;
+}
+function renderEvolutionCurveSVG(os,topBuyers){
+  if(!os.length||!topBuyers.length)return '<div class="empty">Pas assez de commandes pour tracer la courbe.</div>';
+  let top=topBuyers.slice(0,5);
+  let dates=[...new Set(os.map(o=>o.date).filter(Boolean))].sort();
+  if(dates.length===1)dates=[dates[0],dates[0]];
+  let colors=['#e83f7b','#1d6fd8','#21845b','#d97706','#6b46c1'];
+  let series=top.map((b,idx)=>{
+    let cum=0;
+    let pts=dates.map(d=>{
+      os.filter(o=>o.date===d&&(o.clientId||orderClientName(o).toLowerCase())===b.key).forEach(o=>{cum+=Number(o.total)||0});
+      return cum;
+    });
+    return {name:b.name,color:colors[idx%colors.length],pts};
+  });
+  let maxY=Math.max(1,...series.flatMap(s=>s.pts));
+  let W=560,H=210,padL=58,padR=16,padT=16,padB=30,cw=W-padL-padR,ch=H-padT-padB;
+  let grid=[0,0.5,1].map(f=>{
+    let y=Math.round(padT+ch*(1-f));
+    let lbl=new Intl.NumberFormat('fr-FR').format(Math.round(maxY*f));
+    return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#eadfd5" stroke-dasharray="3,3"/><text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#8b7d76">${lbl}</text>`;
+  }).join('');
+  let lines=series.map(s=>{
+    let dStr=s.pts.map((v,i)=>{
+      let x=dates.length>1?(padL+(i/(dates.length-1))*cw):(padL+cw/2);
+      let y=padT+ch*(1-(v/maxY));
+      return `${i===0?'M':'L'}${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+    let dots=s.pts.map((v,i)=>{
+      let x=dates.length>1?(padL+(i/(dates.length-1))*cw):(padL+cw/2);
+      let y=padT+ch*(1-(v/maxY));
+      return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="${s.color}"/>`;
+    }).join('');
+    return `<path d="${dStr}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
+  }).join('');
+  let xLbls=`<text x="${padL}" y="${H-6}" font-size="10" fill="#8b7d76">${dateLabel(dates[0])}</text><text x="${W-padR}" y="${H-6}" text-anchor="end" font-size="10" fill="#8b7d76">${dateLabel(dates[dates.length-1])}</text>`;
+  let legend=series.map(s=>`<span class="legend-item"><i class="legend-dot" style="background:${s.color}"></i>${esc(s.name)}</span>`).join('');
+  return `<div class="chart-box"><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${grid}${lines}${xLbls}</svg><div class="chart-legend">${legend}</div></div>`;
+}
+
+function openWinnerMsg(cat,idx){
+  let d=window._tropWinnerData;if(!d)return;
+  let item=cat==='buyer'?d.buyers[idx]:d.refs[idx];
+  if(!item)return;
+  let pLabel=d.label||'cette période';
+  let txt=cat==='buyer'
+    ?(idx===0
+      ?`🏆 *Félicitations ${item.name} !* 🎉\n\nVous êtes officiellement notre *Meilleur Client* Candy Cake sur la période (${pLabel}) avec ${item.count} commande(s) pour un total de ${money(item.spent)} !\n\nMerci infiniment pour votre fidélité et votre confiance. Une attention spéciale Candy Cake vous attend pour célébrer ce trophée ! 🍰💛`
+      :`🌟 *Merci ${item.name} !* 🍰\n\nVous êtes dans le Top ${idx+1} de nos meilleurs clients Candy Cake (${pLabel}) ! Merci pour votre fidélité précieuse. À très vite pour vos prochaines gourmandises !`)
+    :(idx===0
+      ?`🏆 *Félicitations ${item.name} !* 🤝🎉\n\nVous êtes notre *Meilleur Ambassadeur* Candy Cake (${pLabel}) avec ${item.count} recommandation(s) !\n\nGrâce à vous, de nouvelles personnes ont découvert nos créations. Merci de tout cœur — une surprise spéciale Ambassadeur vous est réservée ! 🍰✨`
+      :`🌟 *Merci ${item.name} !* 🤝\n\nVous faites partie de nos meilleurs ambassadeurs Candy Cake (${pLabel}) avec ${item.count} recommandation(s) ! Merci de partager votre amour pour nos pâtisseries.`);
+  modal('Message au gagnant',`
+    <div class="field"><label>Message prêt à envoyer (modifiable)</label><textarea id="winMsgTxt" rows="7">${esc(txt)}</textarea></div>
+    <div class="actions"><button class="btn" type="button" onclick="copyWinnerBox()">Copier pour WhatsApp / SMS</button><button class="btn secondary" type="button" onclick="closeModal()">Fermer</button></div>
+  `);
+}
+function copyWinnerBox(){
+  let txt=document.getElementById('winMsgTxt')?.value||'';if(!txt)return;
+  if(navigator.clipboard?.writeText){navigator.clipboard.writeText(txt).then(()=>toast('Message gagnant copié !')).catch(()=>fallbackCopy(txt))}else{fallbackCopy(txt)}
+}
+function renderTrophies(){
+  let rng=trophyRange();
+  setText('tropPeriodLabel',rng.label);
+  let os=db.orders.filter(o=>o.status!=='cancelled'&&(!rng.from||o.date>=rng.from)&&(!rng.to||o.date<=rng.to));
+  let buyers={},refs={};
+  os.forEach(o=>{
+    let cname=orderClientName(o);
+    let bKey=o.clientId||cname.toLowerCase();
+    buyers[bKey]??={key:bKey,name:cname,spent:0,count:0,profit:0};
+    buyers[bKey].spent+=Number(o.total)||0;
+    buyers[bKey].profit+=(Number(o.total)-orderCost(o));
+    buyers[bKey].count++;
+    if(o.referrer&&o.referrer.trim()){
+      let rName=o.referrer.trim(),rKey=rName.toLowerCase();
+      refs[rKey]??={name:rName,count:0,revenue:0};
+      refs[rKey].count++;
+      refs[rKey].revenue+=Number(o.total)||0;
+    }
+  });
+  let medals=['🥇','🥈','🥉'];
+  let bArr=Object.values(buyers).sort((a,b)=>b.spent-a.spent);
+  let rArr=Object.values(refs).sort((a,b)=>b.count-a.count||b.revenue-a.revenue);
+  let bEl=document.getElementById('tropBuyers'),rEl=document.getElementById('tropReferrers');
+  if(tropView==='charts'){
+    if(bEl)bEl.innerHTML=`<p class="muted" style="margin:0 0 6px">Classement en barres (total acheté)</p>${renderBarSVG(bArr,'spent',money)}<p class="muted" style="margin:14px 0 4px">Courbe d'évolution cumulée par client</p>${renderEvolutionCurveSVG(os,bArr)}`;
+    if(rEl)rEl.innerHTML=`<p class="muted" style="margin:0 0 6px">Classement des recommandations</p>${renderBarSVG(rArr,'count',v=>v+' reco(s)')}`;
+    return;
+  }
+  window._tropWinnerData={label:rng.label,buyers:bArr,refs:rArr};
+  if(bEl)bEl.innerHTML=bArr.length?bArr.slice(0,20).map((x,i)=>`<div class="trophy-row"><div style="display:flex;align-items:center;gap:8px"><span class="medal">${medals[i]||'#'+(i+1)}</span><div><strong>${esc(x.name)}</strong><small style="display:block;color:var(--muted)">${x.count} commande(s) · Bénéfice : ${money(x.profit)}</small></div></div><div style="text-align:right"><strong style="display:block">${money(x.spent)}</strong>${i===0?`<button type="button" class="btn small" style="margin-top:4px" onclick="openWinnerMsg('buyer',0)">Féliciter 🏆</button>`:`<button type="button" class="btn secondary small" style="margin-top:4px" onclick="openWinnerMsg('buyer',${i})">Message</button>`}</div></div>`).join(''):'<div class="empty">Aucune vente enregistrée sur cette période.</div>';
+  if(rEl)rEl.innerHTML=rArr.length?rArr.slice(0,20).map((x,i)=>`<div class="trophy-row"><div style="display:flex;align-items:center;gap:8px"><span class="medal">${medals[i]||'#'+(i+1)}</span><div><strong>${esc(x.name)}</strong><small style="display:block;color:var(--muted)">CA apporté : ${money(x.revenue)}</small></div></div><div style="text-align:right"><strong style="display:block">${x.count} reco(s)</strong>${i===0?`<button type="button" class="btn small" style="margin-top:4px" onclick="openWinnerMsg('ref',0)">Féliciter 🏆</button>`:`<button type="button" class="btn secondary small" style="margin-top:4px" onclick="openWinnerMsg('ref',${i})">Message</button>`}</div></div>`).join(''):'<div class="empty">Aucune recommandation enregistrée sur cette période.</div>';
+}
+function renderFinance(){let fromEl=document.getElementById('finFrom'),toEl=document.getElementById('finTo');let from=fromEl?.value||dateNow().slice(0,7)+'-01',to=toEl?.value||dateNow();if(fromEl&&!fromEl.value)fromEl.value=from;if(toEl&&!toEl.value)toEl.value=to;let os=filteredOrders(from,to).filter(o=>o.status!=='cancelled'),ex=db.expenses.filter(e=>e.date>=from&&e.date<=to);let rev=os.reduce((s,o)=>s+o.total,0),paid=os.reduce((s,o)=>s+o.paid,0),direct=os.reduce((s,o)=>s+orderCost(o),0),charges=ex.reduce((s,e)=>s+e.amount,0),profit=rev-direct-charges;setText('fRevenue',money(rev));setText('fPaid',money(paid));setText('fDue',money(rev-paid));setText('fCosts',money(direct+charges));setText('fRev2',money(rev));setText('fDirect',money(direct));setText('fExpenses',money(charges));setText('fProfit',money(profit));document.getElementById('expenseList').innerHTML=ex.length?ex.map(e=>`<div class="clientrow"><div><strong>${esc(e.name)}</strong><small>${dateLabel(e.date)}</small></div><div class="actions" style="align-items:center"><strong>${money(e.amount)}</strong><button class="btn danger small" onclick="deleteExpense('${e.id}')">×</button></div></div>`).join(''):'<div class="empty">Aucune charge sur cette période.</div>'}
 function setText(id,t){let e=document.getElementById(id);if(e)e.textContent=t}
 function periodOrders(period){let now=new Date(),start=period==='month'?new Date(now.getFullYear(),now.getMonth(),1):period==='year'?new Date(now.getFullYear(),0,1):new Date(2000,0,1);return db.orders.filter(o=>o.status!=='cancelled'&&new Date(o.date+'T12:00:00')>=start)}
 function rankingData(period,by){let os=periodOrders(period),map={};os.forEach(o=>{let c=db.clients.find(x=>x.id===o.clientId);if(!c)return;map[c.id]??={name:c.name,spent:0,count:0};map[c.id].spent+=o.total;map[c.id].count++});return Object.values(map).sort((a,b)=>b[by]-a[by])}
 function renderReports(){let p=document.getElementById('rankPeriod').value,b=document.getElementById('rankBy').value,arr=rankingData(p,b);document.getElementById('ranking').innerHTML=arr.length?arr.slice(0,30).map((x,i)=>`<div class="clientrow"><div><strong>${i+1}. ${esc(x.name)}</strong><small>${x.count} commande(s)</small></div><strong>${b==='spent'?money(x.spent):x.count+' commande(s)'}</strong></div>`).join(''):'<div class="empty">Pas encore de ventes pour cette période.</div>'}
 function customReport(){let f=document.getElementById('repFrom').value,t=document.getElementById('repTo').value;if(!f||!t||f>t)return toast('Choisis une période valide.');let os=filteredOrders(f,t).filter(o=>o.status!=='cancelled'),ex=db.expenses.filter(e=>e.date>=f&&e.date<=t),rev=os.reduce((s,o)=>s+o.total,0),paid=os.reduce((s,o)=>s+o.paid,0),cost=os.reduce((s,o)=>s+orderCost(o),0),charges=ex.reduce((s,e)=>s+e.amount,0);document.getElementById('customResult').innerHTML=`<div class="totalbox"><div><span>Chiffre d'affaires</span><strong>${money(rev)}</strong></div><div><span>Encaissements</span><strong>${money(paid)}</strong></div><div><span>Reste à encaisser</span><strong>${money(rev-paid)}</strong></div><div><span>Coûts directs</span><strong>${money(cost)}</strong></div><div><span>Charges générales</span><strong>${money(charges)}</strong></div><div class="big"><span>Bénéfice net estimé</span><strong>${money(rev-cost-charges)}</strong></div></div>`}
-function renderHome(){let d=dateNow(),month=d.slice(0,7),os=db.orders.filter(o=>o.status!=='cancelled'&&o.date.startsWith(month)),rev=os.reduce((s,o)=>s+o.total,0),paid=os.reduce((s,o)=>s+o.paid,0),profit=rev-os.reduce((s,o)=>s+orderCost(o),0)-db.expenses.filter(e=>e.date.startsWith(month)).reduce((s,e)=>s+e.amount,0);setText('sRevenue',money(rev));setText('sPaid',money(paid));setText('sProfit',money(profit));setText('sClients',db.clients.length);let recent=[...db.orders].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,5);document.getElementById('recent').innerHTML=recent.length?recent.map(o=>`<div class="clientrow"><div><strong>${esc(orderClientName(o))}</strong><small>${dateLabel(o.date)} · ${esc(o.time)}</small></div><strong>${money(o.total)}</strong></div>`).join(''):'<div class="empty">Tes commandes apparaîtront ici.</div>';let top=rankingData('month','spent').slice(0,5);document.getElementById('topHome').innerHTML=top.length?top.map((x,i)=>`<div class="clientrow"><div><strong>${i+1}. ${esc(x.name)}</strong><small>${x.count} commande(s)</small></div><strong>${money(x.spent)}</strong></div>`).join(''):'<div class="empty">Aucun classement disponible.</div>'}
-function renderAll(){renderHome();renderOrders();renderClients();if(document.getElementById('finance').classList.contains('active'))renderFinance();if(document.getElementById('reports').classList.contains('active'))renderReports()}
+function renderHome(){let d=dateNow(),month=d.slice(0,7),os=db.orders.filter(o=>o.status!=='cancelled'&&o.date.startsWith(month)),rev=os.reduce((s,o)=>s+o.total,0),paid=os.reduce((s,o)=>s+o.paid,0),profit=rev-os.reduce((s,o)=>s+orderCost(o),0)-db.expenses.filter(e=>e.date.startsWith(month)).reduce((s,e)=>s+e.amount,0);setText('sRevenue',money(rev));setText('sPaid',money(paid));setText('sProfit',money(profit));setText('sBank',money(bankStats().balance));let recent=[...db.orders].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,5);document.getElementById('recent').innerHTML=recent.length?recent.map(o=>`<div class="clientrow"><div><strong>${esc(orderClientName(o))}</strong><small>${dateLabel(o.date)} · ${esc(o.time)}</small></div><strong>${money(o.total)}</strong></div>`).join(''):'<div class="empty">Tes commandes apparaîtront ici.</div>';let top=rankingData('month','spent').slice(0,5);document.getElementById('topHome').innerHTML=top.length?top.map((x,i)=>`<div class="clientrow"><div><strong>${i+1}. ${esc(x.name)}</strong><small>${x.count} commande(s)</small></div><strong>${money(x.spent)}</strong></div>`).join(''):'<div class="empty">Aucun classement disponible.</div>'}
+function renderAll(){renderHome();renderOrders();renderClients();if(document.getElementById('inventory')?.classList.contains('active'))renderCatalog();if(document.getElementById('bank')?.classList.contains('active'))renderBank();if(document.getElementById('marketing')?.classList.contains('active'))renderMarketing();if(document.getElementById('trophies')?.classList.contains('active'))renderTrophies();if(document.getElementById('finance').classList.contains('active'))renderFinance();if(document.getElementById('reports').classList.contains('active'))renderReports()}
 const BACKUP_META_KEY='candyCakeBackupMeta_v1';
-const WEEK_MS=7*24*60*60*1000;
+const DAY_MS=24*60*60*1000;
+const WEEK_MS=7*DAY_MS;
 let backupMeta=loadBackupMeta();
 let autoBackupFired=false;
 let backupIntervalId=null;
 let chosenFileHandle=null;
+let chosenDirHandle=null;
+function computeNextBackupAt(m=backupMeta,fromTs=Date.now()){
+  let mode=m.mode||'week';
+  if(mode==='custom'){
+    let mins=Math.max(2,Number(m.customMinutes)||2);
+    return fromTs+mins*60*1000;
+  }
+  let t=(m.preferredTime||'').split(':');
+  let hasTime=t.length===2&&!isNaN(Number(t[0]))&&!isNaN(Number(t[1]));
+  if(mode==='day'){
+    if(!hasTime)return fromTs+DAY_MS;
+    let d=new Date(fromTs);d.setHours(Number(t[0]),Number(t[1]),0,0);
+    if(d.getTime()<=fromTs+60000)d.setDate(d.getDate()+1);
+    return d.getTime();
+  }
+  if(mode==='month'){
+    let d=new Date(fromTs);d.setMonth(d.getMonth()+1);
+    if(hasTime)d.setHours(Number(t[0]),Number(t[1]),0,0);
+    return d.getTime();
+  }
+  let d=new Date(fromTs+WEEK_MS);
+  if(hasTime)d.setHours(Number(t[0]),Number(t[1]),0,0);
+  return d.getTime();
+}
 function loadBackupMeta(){
   try{
     let m=JSON.parse(localStorage.getItem(BACKUP_META_KEY));
     if(m&&typeof m==='object'){
       if(typeof m.enabled!=='boolean')m.enabled=true;
+      if(!m.mode)m.mode='week';
+      if(!m.customMinutes||Number(m.customMinutes)<2)m.customMinutes=60;
       if(!m.fileName)m.fileName='candy-cake-sauvegarde';
-      if(!m.nextBackupAt)m.nextBackupAt=Date.now()+WEEK_MS;
+      if(!m.nextBackupAt)m.nextBackupAt=computeNextBackupAt(m);
       return m;
     }
   }catch(e){}
-  let def={enabled:true,fileName:'candy-cake-sauvegarde',lastBackupAt:null,nextBackupAt:Date.now()+WEEK_MS};
+  let def={enabled:true,mode:'week',customMinutes:60,preferredTime:'',fileName:'candy-cake-sauvegarde',chosenLabel:'',lastBackupAt:null,nextBackupAt:Date.now()+WEEK_MS};
   saveBackupMeta(def);
   return def;
 }
@@ -191,7 +997,7 @@ function formatFullCountdown(ms){
 }
 function resetBackupCountdown(){
   backupMeta.lastBackupAt=Date.now();
-  backupMeta.nextBackupAt=Date.now()+WEEK_MS;
+  backupMeta.nextBackupAt=computeNextBackupAt(backupMeta,Date.now());
   autoBackupFired=false;
   saveBackupMeta();
   updateBackupUI();
@@ -213,71 +1019,119 @@ function tickBackup(){
     performBackup(true);
   }
 }
-async function chooseBackupFile(){
-  if(!window.showSaveFilePicker){
-    toast('Sur iPhone, choisis le nom du fichier ci-dessous puis enregistre dans Fichiers lors du téléchargement.');
-    return;
+async function chooseBackupLocation(){
+  if(window.showDirectoryPicker){
+    try{
+      chosenDirHandle=await window.showDirectoryPicker({mode:'readwrite'});
+      chosenFileHandle=null;
+      backupMeta.chosenLabel='Dossier : '+chosenDirHandle.name;
+      saveBackupMeta();openBackup();
+      toast('Dossier choisi : '+chosenDirHandle.name);
+      return;
+    }catch(e){return}
   }
-  try{
-    chosenFileHandle=await window.showSaveFilePicker({
-      suggestedName:(backupMeta.fileName||'candy-cake-sauvegarde')+'.json',
-      types:[{description:'Sauvegarde JSON',accept:{'application/json':['.json']}}]
-    });
-    backupMeta.chosenLabel=chosenFileHandle.name;
-    saveBackupMeta();
-    openBackup();
-    toast('Document cible sélectionné : '+chosenFileHandle.name);
-  }catch(e){}
+  if(window.showSaveFilePicker){
+    try{
+      chosenFileHandle=await window.showSaveFilePicker({
+        suggestedName:(backupMeta.fileName||'candy-cake-sauvegarde')+'.json',
+        types:[{description:'Sauvegarde JSON',accept:{'application/json':['.json']}}]
+      });
+      chosenDirHandle=null;
+      backupMeta.chosenLabel='Fichier : '+chosenFileHandle.name;
+      saveBackupMeta();openBackup();
+      toast('Emplacement choisi : '+chosenFileHandle.name);
+      return;
+    }catch(e){return}
+  }
+  let payload=JSON.stringify({...db,exportedAt:new Date().toISOString()},null,2);
+  let baseName=(backupMeta.fileName||'candy-cake-sauvegarde').replace(/[^a-zA-Z0-9_-]/g,'-')||'candy-cake-sauvegarde';
+  let fname=`${baseName}-${dateNow()}.json`;
+  let file=new File([payload],fname,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{
+      await navigator.share({files:[file],title:'Sauvegarde Candy Cake'});
+      backupMeta.chosenLabel='Dossier Fichiers (iPhone)';
+      saveBackupMeta();resetBackupCountdown();openBackup();
+      toast('Sauvegarde enregistrée dans votre dossier !');
+      return;
+    }catch(e){}
+  }
+  download(new Blob([payload],{type:'application/json'}),fname);
+  backupMeta.chosenLabel='Téléchargements / Fichiers';
+  saveBackupMeta();resetBackupCountdown();openBackup();
+  toast('Choisis « Enregistrer dans Fichiers » pour définir ton dossier.');
 }
 async function performBackup(isAuto=false){
   let payload=JSON.stringify({...db,exportedAt:new Date().toISOString()},null,2);
-  let baseName=(backupMeta.fileName||'candy-cake-sauvegarde').replace(/[^a-zA-Z0-9_-]/g,'-')|| 'candy-cake-sauvegarde';
+  let baseName=(backupMeta.fileName||'candy-cake-sauvegarde').replace(/[^a-zA-Z0-9_-]/g,'-')||'candy-cake-sauvegarde';
+  let fname=`${baseName}-${dateNow()}.json`;
+  if(chosenDirHandle){
+    try{
+      let fh=await chosenDirHandle.getFileHandle(fname,{create:true});
+      let w=await fh.createWritable();await w.write(payload);await w.close();
+      resetBackupCountdown();
+      toast(isAuto?'Sauvegarde auto enregistrée dans '+chosenDirHandle.name:'Sauvegarde enregistrée dans '+chosenDirHandle.name);
+      return;
+    }catch(e){}
+  }
   if(chosenFileHandle){
     try{
-      let w=await chosenFileHandle.createWritable();
-      await w.write(payload);
-      await w.close();
+      let w=await chosenFileHandle.createWritable();await w.write(payload);await w.close();
       resetBackupCountdown();
-      toast(isAuto?'Sauvegarde hebdomadaire enregistrée dans '+chosenFileHandle.name:'Sauvegarde enregistrée dans '+chosenFileHandle.name);
+      toast(isAuto?'Sauvegarde auto enregistrée dans '+chosenFileHandle.name:'Sauvegarde enregistrée dans '+chosenFileHandle.name);
       return;
     }catch(e){}
   }
   let blob=new Blob([payload],{type:'application/json'});
-  download(blob,`${baseName}-${dateNow()}.json`);
+  download(blob,fname);
   resetBackupCountdown();
-  toast(isAuto?'Sauvegarde hebdomadaire lancée ! Compte à rebours relancé pour 7 jours.':'Sauvegarde téléchargée ! Compte à rebours relancé pour 7 jours.');
+  toast(isAuto?'Sauvegarde automatique effectuée ! Compte à rebours relancé.':'Sauvegarde téléchargée ! Compte à rebours relancé.');
 }
 function exportJSON(){performBackup(false)}
-function toggleAutoBackup(val){backupMeta.enabled=!!val;if(backupMeta.enabled&&backupMeta.nextBackupAt<=Date.now())backupMeta.nextBackupAt=Date.now()+WEEK_MS;autoBackupFired=false;saveBackupMeta();updateBackupUI()}
+function toggleAutoBackup(val){backupMeta.enabled=!!val;if(backupMeta.enabled)backupMeta.nextBackupAt=computeNextBackupAt(backupMeta,Date.now());autoBackupFired=false;saveBackupMeta();updateBackupUI()}
+function setBackupMode(mode){backupMeta.mode=mode;backupMeta.nextBackupAt=computeNextBackupAt(backupMeta,Date.now());autoBackupFired=false;saveBackupMeta();openBackup();updateBackupUI()}
+function setCustomMinutes(val){let m=Math.max(2,Math.floor(Number(val)||2));backupMeta.customMinutes=m;backupMeta.nextBackupAt=computeNextBackupAt(backupMeta,Date.now());autoBackupFired=false;saveBackupMeta();updateBackupUI()}
+function setPreferredTime(val){backupMeta.preferredTime=val;backupMeta.nextBackupAt=computeNextBackupAt(backupMeta,Date.now());autoBackupFired=false;saveBackupMeta();updateBackupUI()}
 function updateBackupName(val){backupMeta.fileName=val.trim()||'candy-cake-sauvegarde';saveBackupMeta()}
 function openBackup(){
   let lastTxt=backupMeta.lastBackupAt?new Date(backupMeta.lastBackupAt).toLocaleString('fr-FR'):'Aucune encore';
   let nextTxt=backupMeta.enabled?formatFullCountdown(backupMeta.nextBackupAt-Date.now()):'Désactivée';
-  let pickerBtn=window.showSaveFilePicker?`<button class="btn secondary small" type="button" onclick="chooseBackupFile()">Choisir le document cible</button>`:'';
+  let mode=backupMeta.mode||'week';
+  let customRow=mode==='custom'?`<div class="field"><label>Intervalle personnalisé (en minutes, min. 2)</label><input type="number" min="2" step="1" value="${backupMeta.customMinutes||60}" oninput="setCustomMinutes(this.value)" onfocus="this.select()"><span class="muted">À partir de 2 minutes jusqu'à l'infini (ex. 2 min, 120 min, 10080 min…).</span></div>`:`<div class="field"><label>Heure préférée (facultatif)</label><input type="time" value="${esc(backupMeta.preferredTime||'')}" onchange="setPreferredTime(this.value)"></div>`;
   modal('Sauvegarder / restaurer',`
     <div class="totalbox">
-      <div><span>Prochaine sauvegarde auto (7j)</span><strong id="modalCountdown">${esc(nextTxt)}</strong></div>
+      <div><span>Prochaine sauvegarde auto</span><strong id="modalCountdown">${esc(nextTxt)}</strong></div>
       <div><span>Dernière sauvegarde</span><strong>${esc(lastTxt)}</strong></div>
-      <div><span>Document choisi</span><strong>${esc(backupMeta.chosenLabel||(backupMeta.fileName+'.json'))}</strong></div>
+      <div><span>Emplacement / document</span><strong>${esc(backupMeta.chosenLabel||(backupMeta.fileName+'.json'))}</strong></div>
     </div>
     <label style="display:flex;align-items:center;gap:8px;margin:10px 0;font-size:13px;font-weight:650;cursor:pointer">
-      <input type="checkbox" ${backupMeta.enabled?'checked':''} onchange="toggleAutoBackup(this.checked)"> Activer la sauvegarde automatique chaque semaine
+      <input type="checkbox" ${backupMeta.enabled?'checked':''} onchange="toggleAutoBackup(this.checked)"> Activer la sauvegarde automatique
     </label>
+    <div class="field"><label>Fréquence de sauvegarde</label><select onchange="setBackupMode(this.value)">
+      <option value="day" ${mode==='day'?'selected':''}>Chaque jour</option>
+      <option value="week" ${mode==='week'?'selected':''}>Chaque semaine</option>
+      <option value="month" ${mode==='month'?'selected':''}>Chaque mois</option>
+      <option value="custom" ${mode==='custom'?'selected':''}>Personnalisée (à partir de 2 min…)</option>
+    </select></div>
+    ${customRow}
     <div class="field"><label>Nom du document de sauvegarde (.json)</label><input value="${esc(backupMeta.fileName)}" oninput="updateBackupName(this.value)" placeholder="candy-cake-sauvegarde"></div>
     <div class="actions">
       <button class="btn" type="button" onclick="performBackup(false)">Sauvegarder maintenant</button>
-      ${pickerBtn}
+      <button class="btn secondary" type="button" onclick="chooseBackupLocation()">Choisir l'emplacement</button>
       <label class="btn secondary">Restaurer un fichier<input type="file" accept="application/json" hidden onchange="importJSON(this.files[0])"></label>
     </div>
-    <p class="muted" style="margin-top:14px">À la fin du décompte de 7 jours, l'enregistrement se déclenche et le compte à rebours repart pour 7 jours. Sur iPhone, valide simplement « Enregistrer dans Fichiers » si Safari le demande.</p>
+    <p class="muted" style="margin-top:14px">À la fin du décompte, l'enregistrement se déclenche et le compte à rebours recommence automatiquement. Sur iPhone, utilise « Choisir l'emplacement » pour enregistrer dans ton dossier Fichiers.</p>
   `);
 }
-function importJSON(file){if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.clients)||!Array.isArray(x.orders)||!Array.isArray(x.expenses))throw 0;openConfirmModal('Restaurer la sauvegarde','Remplacer toutes les données actuelles par cette sauvegarde ?','Restaurer',()=>{db={clients:x.clients,orders:x.orders,expenses:x.expenses};save();closeModal();toast('Sauvegarde restaurée.')})}catch(e){toast('Fichier de sauvegarde invalide.')}};r.readAsText(file)}
-function exportCSV(){let rows=[['Date','Heure','Client','Référence','Produits','Vente FCFA','Payé FCFA','Reste dû FCFA','Coûts directs FCFA','Bénéfice brut FCFA','Statut'],...db.orders.map(o=>[o.date,o.time,clientName(o.clientId),o.id,(o.items||[]).map(i=>i.name).join(', '),o.total,o.paid,o.total-o.paid,orderCost(o),o.total-orderCost(o),o.status])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'candy-cake-commandes-'+dateNow()+'.csv')}
+function importJSON(file){if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.clients)||!Array.isArray(x.orders)||!Array.isArray(x.expenses))throw 0;openConfirmModal('Restaurer la sauvegarde','Remplacer toutes les données actuelles par cette sauvegarde ?','Restaurer',()=>{db={clients:x.clients,orders:x.orders,expenses:x.expenses,catalog:Array.isArray(x.catalog)?x.catalog:[],bankTx:Array.isArray(x.bankTx)?x.bankTx:[],bankGoal:normalizeBankGoal(x.bankGoal),marketingDone:Array.isArray(x.marketingDone)?x.marketingDone:[]};ensureCatalogSeeded();save();closeModal();toast('Sauvegarde restaurée.')})}catch(e){toast('Fichier de sauvegarde invalide.')}};r.readAsText(file)}
+function exportCSV(){let rows=[['Date','Heure','Client','Référence','Produits','Vente FCFA','Payé FCFA','Reste dû FCFA','Coûts directs FCFA','Bénéfice brut FCFA','Statut'],...db.orders.map(o=>[o.date,o.time,orderClientName(o),o.id,(o.items||[]).map(i=>i.name).join(', '),o.total,o.paid,o.total-o.paid,orderCost(o),o.total-orderCost(o),o.status])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'candy-cake-commandes-'+dateNow()+'.csv')}
 function download(blob,name){let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 document.addEventListener('input',e=>{if(e.target.closest('#items')||['oPaid','oExtra'].includes(e.target.id))updateLive()});
 document.getElementById('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 renderAll();
+tickBackup();
+if(backupIntervalId)clearInterval(backupIntervalId);
+backupIntervalId=setInterval(tickBackup,1000);
 </script>
 </body></html>
