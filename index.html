@@ -99,11 +99,22 @@ main{padding:20px}.hello{display:flex;justify-content:space-between;align-items:
 .gdot.active{transform:scale(1.08);box-shadow:0 0 0 3px var(--brown)}
 .gbadge.m{background:#e1f5f9;border:1px solid #bfe8f0}
 .gbadge.f{background:#ffe4f0;border:1px solid #f9bfd9}
+
+
+.notif-btn{position:relative;background:#ffffff1c;color:#fff3e5;border:1px solid #ffffff2e;border-radius:10px;padding:7px 10px;font-size:14px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.notif-badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--pink);color:#fff;font-size:10px;font-weight:900;display:none;align-items:center;justify-content:center;border:2px solid var(--brown)}
+.notif-badge.show{display:inline-flex}
+.notif-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px;box-shadow:var(--shadow)}
+.notif-item.unread{border-left:4px solid var(--pink);background:#fff9fb}
+.notif-item h4{margin:0 0 5px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.notif-item p{margin:0 0 9px;font-size:12.5px;color:var(--muted);line-height:1.45}
+.ceo-sign{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:flex-end;font-size:11.5px}
+.ceo-sign .sig-name{font-family:Georgia,serif;font-style:italic;font-size:15px;font-weight:700;color:var(--brown)}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="top"><div class="brand"><div class="brandmark">C</div><div><h1>Candy Cake</h1><small>MANAGER · GESTION DE LA PÂTISSERIE</small></div></div><div class="head-actions"><button class="backup-pill" id="backupTimer" type="button" onclick="openBackup()" title="Compte à rebours sauvegarde automatique">⏳ 7j 00h</button><button class="btn small secondary" type="button" onclick="openBackup()">Sauvegarde</button></div></div></header>
+<header><div class="top"><div class="brand"><div class="brandmark">C</div><div><h1>Candy Cake</h1><small>MANAGER · GESTION DE LA PÂTISSERIE</small></div></div><div class="head-actions"><button class="notif-btn" type="button" onclick="openNotifications()" aria-label="Notifications">🔔<span class="notif-badge" id="notifBadge">0</span></button><button class="backup-pill" id="backupTimer" type="button" onclick="openBackup()" title="Compte à rebours sauvegarde automatique">⏳ 7j 00h</button><button class="btn small secondary" type="button" onclick="openBackup()">Sauvegarde</button></div></div></header>
 <nav class="nav"><div class="navinner">
 <button class="active" data-view="home"><b>⌂</b>Accueil</button><button data-view="orders"><b>＋</b>Commandes</button><button data-view="clients"><b>♙</b>Clients</button><button data-view="inventory"><b>◫</b>Inventaire</button><button data-view="bank"><b>◈</b>Banque</button><button data-view="marketing"><b>✦</b>Marketing</button><button data-view="trophies"><b>♛</b>Trophées</button><button data-view="finance"><b>◒</b>Finances</button><button data-view="reports"><b>▤</b>Rapports</button>
 </div></nav>
@@ -114,7 +125,7 @@ main{padding:20px}.hello{display:flex;justify-content:space-between;align-items:
 <div class="stat"><span>Chiffre d'affaires (mois)</span><strong id="sRevenue">0 F</strong><em>Commandes enregistrées</em></div>
 <div class="stat"><span>Sommes encaissées (mois)</span><strong id="sPaid">0 F</strong><em>Paiements reçus</em></div>
 <div class="stat"><span>Bénéfice estimé (mois)</span><strong id="sProfit">0 F</strong><em>Après coûts saisis</em></div>
-<div class="stat" style="cursor:pointer" onclick="showView('bank')"><span>Banque entreprise</span><strong id="sBank">0 F</strong><em>Bénéfices bruts − retraits</em></div>
+<div class="stat" style="cursor:pointer" onclick="showView('clients')"><span>Clients enregistrés</span><strong id="sClients">0</strong><em id="sClientsDetail">0 femme · 0 homme</em></div>
 </div>
 <div class="panel"><div class="panelhead"><h3>Dernières commandes</h3><button class="btn secondary small" onclick="showView('orders')">Tout voir</button></div><div id="recent"></div></div>
 <div class="panel"><div class="panelhead"><h3>Meilleurs clients du mois</h3><span class="muted">Par montant acheté</span></div><div id="topHome"></div></div>
@@ -225,14 +236,14 @@ function normalizeBankGoal(g){
   return {target:0,from:'',to:'',label:''};
 }
 function loadDB(){
-  let d={clients:[],orders:[],expenses:[],catalog:[],bankTx:[],bankGoal:{target:0,from:'',to:'',label:''},marketingDone:[]};
+  let d={clients:[],orders:[],expenses:[],catalog:[],bankTx:[],bankGoal:{target:0,from:'',to:'',label:''},marketingDone:[],notifReadIds:[]};
   try{
     let raw=JSON.parse(localStorage.getItem(KEY));
     if(raw&&typeof raw==='object'){
       d.clients=Array.isArray(raw.clients)?raw.clients:[];
       d.orders=Array.isArray(raw.orders)?raw.orders:[];
       d.expenses=Array.isArray(raw.expenses)?raw.expenses:[];
-      d.catalog=Array.isArray(raw.catalog)?raw.catalog:[];d.bankTx=Array.isArray(raw.bankTx)?raw.bankTx:[];d.bankGoal=normalizeBankGoal(raw.bankGoal);d.marketingDone=Array.isArray(raw.marketingDone)?raw.marketingDone:[];
+      d.catalog=Array.isArray(raw.catalog)?raw.catalog:[];d.bankTx=Array.isArray(raw.bankTx)?raw.bankTx:[];d.bankGoal=normalizeBankGoal(raw.bankGoal);d.marketingDone=Array.isArray(raw.marketingDone)?raw.marketingDone:[];d.notifReadIds=Array.isArray(raw.notifReadIds)?raw.notifReadIds:[];
     }
   }catch(e){}
   if(!d.catalog.length){
@@ -480,6 +491,7 @@ function openReceipt(id){
           <div class="big"><span>Reste à payer</span><strong>${due===0?'0 F CFA (Soldé)':money(due)}</strong></div>
         </div>
         ${o.notes?`<p class="muted" style="margin:10px 0 0">Note : ${esc(o.notes)}</p>`:''}
+        <div class="ceo-sign"><div><span class="muted">Signature officielle</span><div class="sig-name">Candy . B</div></div><div style="text-align:right"><strong style="font-size:11px">C.E.O — Candy Cake</strong></div></div>
       </div>
       <div class="receipt-foot">Merci pour votre confiance ! · <strong>Candy Cake</strong></div>
     </div>
@@ -494,7 +506,7 @@ function copyReceiptText(id){
   let o=db.orders.find(x=>x.id===id);if(!o)return;
   let due=Math.max(0,o.total-o.paid);
   let lines=(o.items||[]).map(i=>`- ${i.name} (x${i.qty}) : ${money((Number(i.qty)||0)*(Number(i.price)||0))}`).join('\n');
-  let txt=`🍰 *CANDY CAKE — REÇU DE COMMANDE*\nRéf : ${receiptRef(o)}\nDate : ${dateLabel(o.date)} à ${o.time||''}\nClient : ${orderClientName(o)}\n\n${lines}\n\nTotal : ${money(o.total)}\nPayé : ${money(o.paid)}\nReste à payer : ${due===0?'0 F CFA (Soldé)':money(due)}\n\nMerci pour votre confiance !`;
+  let txt=`🍰 *CANDY CAKE — REÇU DE COMMANDE*\nRéf : ${receiptRef(o)}\nDate : ${dateLabel(o.date)} à ${o.time||''}\nClient : ${orderClientName(o)}\n\n${lines}\n\nTotal : ${money(o.total)}\nPayé : ${money(o.paid)}\nReste à payer : ${due===0?'0 F CFA (Soldé)':money(due)}\n\nMerci pour votre confiance !\n✍🏾 Candy . B — C.E.O, Candy Cake`;
   if(navigator.clipboard?.writeText){
     navigator.clipboard.writeText(txt).then(()=>toast('Reçu copié pour WhatsApp !')).catch(()=>fallbackCopy(txt));
   }else{fallbackCopy(txt)}
@@ -509,7 +521,7 @@ function downloadReceiptImage(id){
   let c=db.clients.find(x=>x.id===o.clientId);
   let items=o.items||[];
   let due=Math.max(0,o.total-o.paid);
-  let scale=2,W=680,rowH=34,H=420+Math.max(1,items.length)*rowH+(o.notes?34:0);
+  let scale=2,W=680,rowH=34,H=450+Math.max(1,items.length)*rowH+(o.notes?34:0);
   let cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;
   let ctx=cv.getContext('2d');ctx.scale(scale,scale);
   ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
@@ -560,7 +572,10 @@ function downloadReceiptImage(id){
   ctx.textAlign='right';ctx.fillStyle=due===0?'#21845b':'#e83f7b';
   ctx.fillText(due===0?'0 F CFA (Soldé)':money(due),W-46,y+90);
   if(o.notes){y+=124;ctx.textAlign='left';ctx.fillStyle='#8b7d76';ctx.font='12px system-ui,sans-serif';ctx.fillText('Note : '+String(o.notes).slice(0,75),28,y)}
-  // Footer
+  // CEO Signature + Footer
+  ctx.textAlign='left';ctx.fillStyle='#8b7d76';ctx.font='11px system-ui,sans-serif';ctx.fillText('Signature officielle :',28,H-64);
+  ctx.fillStyle='#40251d';ctx.font='italic bold 16px Georgia,serif';ctx.fillText('Candy . B',138,H-63);
+  ctx.textAlign='right';ctx.font='bold 11px system-ui,sans-serif';ctx.fillText('C.E.O — Candy Cake',W-28,H-64);
   ctx.fillStyle='#fff3e5';ctx.fillRect(0,H-46,W,46);
   ctx.textAlign='center';ctx.fillStyle='#40251d';ctx.font='bold 13px system-ui,sans-serif';
   ctx.fillText('Merci pour votre confiance ! · Candy Cake',W/2,H-18);
@@ -927,14 +942,123 @@ function renderTrophies(){
   if(bEl)bEl.innerHTML=bArr.length?bArr.slice(0,20).map((x,i)=>`<div class="trophy-row"><div style="display:flex;align-items:center;gap:8px"><span class="medal">${medals[i]||'#'+(i+1)}</span><div><strong>${esc(x.name)}</strong><small style="display:block;color:var(--muted)">${x.count} commande(s) · Bénéfice : ${money(x.profit)}</small></div></div><div style="text-align:right"><strong style="display:block">${money(x.spent)}</strong>${i===0?`<button type="button" class="btn small" style="margin-top:4px" onclick="openWinnerMsg('buyer',0)">Féliciter 🏆</button>`:`<button type="button" class="btn secondary small" style="margin-top:4px" onclick="openWinnerMsg('buyer',${i})">Message</button>`}</div></div>`).join(''):'<div class="empty">Aucune vente enregistrée sur cette période.</div>';
   if(rEl)rEl.innerHTML=rArr.length?rArr.slice(0,20).map((x,i)=>`<div class="trophy-row"><div style="display:flex;align-items:center;gap:8px"><span class="medal">${medals[i]||'#'+(i+1)}</span><div><strong>${esc(x.name)}</strong><small style="display:block;color:var(--muted)">CA apporté : ${money(x.revenue)}</small></div></div><div style="text-align:right"><strong style="display:block">${x.count} reco(s)</strong>${i===0?`<button type="button" class="btn small" style="margin-top:4px" onclick="openWinnerMsg('ref',0)">Féliciter 🏆</button>`:`<button type="button" class="btn secondary small" style="margin-top:4px" onclick="openWinnerMsg('ref',${i})">Message</button>`}</div></div>`).join(''):'<div class="empty">Aucune recommandation enregistrée sur cette période.</div>';
 }
+
+function computeSystemNotifications(){
+  let items=[];
+  let now=new Date(),curM=dateNow().slice(0,7);
+  let prevD=new Date(now.getFullYear(),now.getMonth()-1,1);
+  let prevM=prevD.getFullYear()+'-'+String(prevD.getMonth()+1).padStart(2,'0');
+  let validOs=db.orders.filter(o=>o.status!=='cancelled');
+  let curOs=validOs.filter(o=>o.date.startsWith(curM));
+  let prevOs=validOs.filter(o=>o.date.startsWith(prevM));
+  let curRev=curOs.reduce((s,o)=>s+o.total,0),prevRev=prevOs.reduce((s,o)=>s+o.total,0);
+  let curProfit=curOs.reduce((s,o)=>s+(o.total-orderCost(o)),0);
+
+  // 1. Sauvegarde / mise à jour
+  if(backupMeta.enabled&&Date.now()>=backupMeta.nextBackupAt){
+    items.push({id:'notif_backup_due_'+dateNow(),tag:'Sauvegarde',title:'Sauvegarde programmée à enregistrer',body:'Bonjour Candy . B, le délai de sauvegarde automatique est arrivé à échéance. Enregistre tes données en local pour ne rien perdre.',actLabel:'Sauvegarder',act:`closeModal();openBackup()`});
+  }else if(validOs.length>=3&&!backupMeta.lastBackupAt){
+    items.push({id:'notif_first_backup',tag:'Sécurité',title:'Pense à faire une première sauvegarde',body:`Tu as déjà ${validOs.length} commandes enregistrées, mais aucune sauvegarde locale n'a encore été effectuée.`,actLabel:'Ouvrir Sauvegarde',act:`closeModal();openBackup()`});
+  }
+
+  // 2. Santé & tendance de l'entreprise (avance ou chute)
+  if(prevRev>0){
+    let diffPct=Math.round(((curRev-prevRev)/prevRev)*100);
+    if(diffPct>=10){
+      items.push({id:`notif_growth_${curM}_${diffPct}`,tag:'En hausse 📈',title:`Belle progression ce mois (+${diffPct}%)`,body:`Ton chiffre d'affaires ce mois (${money(curRev)}) dépasse déjà le mois dernier (${money(prevRev)}) avec ${money(curProfit)} de bénéfice brut.`,actLabel:'Voir Finances',act:`closeModal();showView('finance')`});
+    }else if(diffPct<=-20){
+      items.push({id:`notif_drop_${curM}_${diffPct}`,tag:'Alerte baisse 📉',title:`Activité en baisse (${diffPct}%) par rapport au mois dernier`,body:`Ce mois-ci affiche ${money(curRev)} contre ${money(prevRev)} le mois passé. Lance un challenge dans Marketing ou relance tes clients fidèles.`,actLabel:'Voir Marketing',act:`closeModal();showView('marketing')`});
+    }
+  }else if(curOs.length===0){
+    items.push({id:`notif_no_sales_${curM}`,tag:'Démarrage',title:'Aucune vente enregistrée ce mois-ci',body:'Bonjour Candy . B ! Ajoute tes articles dans Inventaire puis enregistre ta première commande pour démarrer tes statistiques.',actLabel:'+ Nouvelle commande',act:`closeModal();openOrder()`});
+  }
+
+  // 3. Rapport clients & soldes en attente
+  let unpaid=validOs.filter(o=>o.paid<o.total);
+  let unpaidSum=unpaid.reduce((s,o)=>s+(o.total-o.paid),0);
+  if(unpaidSum>0){
+    items.push({id:`notif_unpaid_${unpaid.length}_${Math.round(unpaidSum)}`,tag:'À encaisser',title:`${money(unpaidSum)} en attente d'encaissement`,body:`${unpaid.length} commande(s) sont partiellement payées. Tu peux les filtrer dans Commandes et solder en un clic.`,actLabel:'Voir à encaisser',act:`closeModal();showView('orders');setOrderFilter('unpaid')`});
+  }
+  if(db.clients.length>0){
+    let fc=db.clients.filter(c=>c.gender==='F').length,mc=db.clients.filter(c=>c.gender==='M').length;
+    items.push({id:`notif_clients_rep_${db.clients.length}_${fc}_${mc}`,tag:'Rapport clients',title:`Bilan base clients : ${db.clients.length} client(s)`,body:`Répartition actuelle : ${fc} femme(s) et ${mc} homme(s). Pense à utiliser les fiches et recommandations pour fidéliser chaque profil.`,actLabel:'Voir Clients',act:`closeModal();showView('clients')`});
+  }
+
+  // 4. Proposition Marketing (même sans objectif fixé dans la Banque)
+  let gp=bankGoalProgress();
+  ensureCatalogSeeded();
+  let bestProd=[...db.catalog].sort((a,b)=>(b.price-b.cost)-(a.price-a.cost))[0];
+  if(gp.target>0){
+    items.push({id:`notif_goal_${gp.target}_${gp.pct}`,tag:'Objectif Banque',title:`Objectif « ${gp.label||'Banque'} » à ${gp.pct}%`,body:gp.remaining>0?`Il reste ${money(gp.remaining)} à générer${gp.daysLeft?` en ${gp.daysLeft} jour(s)`:''}. Des challenges ciblés sont prêts dans Marketing.`:'Félicitations Candy . B ! Ton objectif de période est atteint à 100%.',actLabel:'Voir Marketing',act:`closeModal();showView('marketing')`});
+  }else{
+    let prodHint=bestProd?`ton article le plus rentable (${bestProd.name})`:'tes meilleures pâtisseries';
+    items.push({id:`notif_mkt_nogoal_${curM}`,tag:'Idée Marketing',title:'Booste tes ventes avec un pack ou un défi week-end',body:`Même sans objectif fixé en Banque, propose ${prodHint} en coffret Duo ou en précommande limitée pour doubler la valeur de chaque commande sans faire de rabais.`,actLabel:'Fixer un objectif',act:`closeModal();openBankGoal()`});
+  }
+
+  // 5. Gagnants Trophées du trimestre
+  let qRange=trophyRange();
+  let qOs=validOs.filter(o=>(!qRange.from||o.date>=qRange.from)&&(!qRange.to||o.date<=qRange.to));
+  let bMap={},rMap={};
+  qOs.forEach(o=>{
+    let nm=orderClientName(o);bMap[nm]=(bMap[nm]||0)+o.total;
+    if(o.referrer&&o.referrer.trim()){let rn=o.referrer.trim();rMap[rn]=(rMap[rn]||0)+1}
+  });
+  let topB=Object.entries(bMap).sort((a,b)=>b[1]-a[1])[0];
+  let topR=Object.entries(rMap).sort((a,b)=>b[1]-a[1])[0];
+  if(topB){
+    items.push({id:`notif_trop_b_${topB[0]}_${Math.round(topB[1])}`,tag:'Trophées 🏆',title:`Leader Meilleur Client : ${topB[0]}`,body:`${topB[0]} mène le classement (${money(topB[1])}). Envoie-lui un message de félicitations depuis Trophées !`,actLabel:'Voir Trophées',act:`closeModal();showView('trophies')`});
+  }
+  if(topR){
+    items.push({id:`notif_trop_r_${topR[0]}_${topR[1]}`,tag:'Ambassadeur 🤝',title:`Leader Recommandations : ${topR[0]}`,body:`${topR[0]} a recommandé ${topR[1]} client(s) sur la période. Félicite cet ambassadeur pour l'encourager !`,actLabel:'Féliciter',act:`closeModal();showView('trophies')`});
+  }
+  return items;
+}
+function updateNotifBadge(){
+  let list=computeSystemNotifications();
+  let read=new Set(db.notifReadIds||[]);
+  let unread=list.filter(n=>!read.has(n.id)).length;
+  let b=document.getElementById('notifBadge');
+  if(!b)return;
+  b.textContent=unread>9?'9+':String(unread);
+  b.classList.toggle('show',unread>0);
+}
+function markNotifRead(id,reopen=true){
+  if(!Array.isArray(db.notifReadIds))db.notifReadIds=[];
+  if(!db.notifReadIds.includes(id))db.notifReadIds.push(id);
+  try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
+  updateNotifBadge();
+  if(reopen)openNotifications();
+}
+function markAllNotifsRead(){
+  let list=computeSystemNotifications();
+  db.notifReadIds=[...new Set([...(db.notifReadIds||[]),...list.map(n=>n.id)])];
+  try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
+  updateNotifBadge();
+  openNotifications();
+  toast('Toutes les notifications marquées comme lues.');
+}
+function openNotifications(){
+  let list=computeSystemNotifications();
+  let read=new Set(db.notifReadIds||[]);
+  let unreadCount=list.filter(n=>!read.has(n.id)).length;
+  let body=list.length?list.map(n=>{
+    let isU=!read.has(n.id);
+    return `<div class="notif-item ${isU?'unread':''}"><h4><span>${esc(n.title)}</span><span class="pill ${isU?'':'green'}">${isU?esc(n.tag):'Lu'}</span></h4><p>${esc(n.body)}</p><div class="actions"><button class="btn small" type="button" onclick="markNotifRead('${esc(n.id)}',false);${n.act}">${esc(n.actLabel)}</button>${isU?`<button class="btn secondary small" type="button" onclick="markNotifRead('${esc(n.id)}',true)">Marquer lu</button>`:''}</div></div>`;
+  }).join(''):'<div class="empty">Tout est calme pour le moment, aucune alerte.</div>';
+  modal(`Notifications (${unreadCount} non lue${unreadCount>1?'s':''})`,`
+    <p class="muted" style="margin:4px 0 12px">Point de situation du système pour <strong>Candy . B (C.E.O)</strong>.</p>
+    ${body}
+    ${unreadCount>0?`<button class="btn secondary" style="width:100%;margin-top:6px" type="button" onclick="markAllNotifsRead()">Tout marquer comme lu</button>`:''}
+  `);
+}
 function renderFinance(){let fromEl=document.getElementById('finFrom'),toEl=document.getElementById('finTo');let from=fromEl?.value||dateNow().slice(0,7)+'-01',to=toEl?.value||dateNow();if(fromEl&&!fromEl.value)fromEl.value=from;if(toEl&&!toEl.value)toEl.value=to;let os=filteredOrders(from,to).filter(o=>o.status!=='cancelled'),ex=db.expenses.filter(e=>e.date>=from&&e.date<=to);let rev=os.reduce((s,o)=>s+o.total,0),paid=os.reduce((s,o)=>s+o.paid,0),direct=os.reduce((s,o)=>s+orderCost(o),0),charges=ex.reduce((s,e)=>s+e.amount,0),profit=rev-direct-charges;setText('fRevenue',money(rev));setText('fPaid',money(paid));setText('fDue',money(rev-paid));setText('fCosts',money(direct+charges));setText('fRev2',money(rev));setText('fDirect',money(direct));setText('fExpenses',money(charges));setText('fProfit',money(profit));document.getElementById('expenseList').innerHTML=ex.length?ex.map(e=>`<div class="clientrow"><div><strong>${esc(e.name)}</strong><small>${dateLabel(e.date)}</small></div><div class="actions" style="align-items:center"><strong>${money(e.amount)}</strong><button class="btn danger small" onclick="deleteExpense('${e.id}')">×</button></div></div>`).join(''):'<div class="empty">Aucune charge sur cette période.</div>'}
 function setText(id,t){let e=document.getElementById(id);if(e)e.textContent=t}
 function periodOrders(period){let now=new Date(),start=period==='month'?new Date(now.getFullYear(),now.getMonth(),1):period==='year'?new Date(now.getFullYear(),0,1):new Date(2000,0,1);return db.orders.filter(o=>o.status!=='cancelled'&&new Date(o.date+'T12:00:00')>=start)}
 function rankingData(period,by){let os=periodOrders(period),map={};os.forEach(o=>{let c=db.clients.find(x=>x.id===o.clientId);if(!c)return;map[c.id]??={name:c.name,spent:0,count:0};map[c.id].spent+=o.total;map[c.id].count++});return Object.values(map).sort((a,b)=>b[by]-a[by])}
 function renderReports(){let p=document.getElementById('rankPeriod').value,b=document.getElementById('rankBy').value,arr=rankingData(p,b);document.getElementById('ranking').innerHTML=arr.length?arr.slice(0,30).map((x,i)=>`<div class="clientrow"><div><strong>${i+1}. ${esc(x.name)}</strong><small>${x.count} commande(s)</small></div><strong>${b==='spent'?money(x.spent):x.count+' commande(s)'}</strong></div>`).join(''):'<div class="empty">Pas encore de ventes pour cette période.</div>'}
 function customReport(){let f=document.getElementById('repFrom').value,t=document.getElementById('repTo').value;if(!f||!t||f>t)return toast('Choisis une période valide.');let os=filteredOrders(f,t).filter(o=>o.status!=='cancelled'),ex=db.expenses.filter(e=>e.date>=f&&e.date<=t),rev=os.reduce((s,o)=>s+o.total,0),paid=os.reduce((s,o)=>s+o.paid,0),cost=os.reduce((s,o)=>s+orderCost(o),0),charges=ex.reduce((s,e)=>s+e.amount,0);document.getElementById('customResult').innerHTML=`<div class="totalbox"><div><span>Chiffre d'affaires</span><strong>${money(rev)}</strong></div><div><span>Encaissements</span><strong>${money(paid)}</strong></div><div><span>Reste à encaisser</span><strong>${money(rev-paid)}</strong></div><div><span>Coûts directs</span><strong>${money(cost)}</strong></div><div><span>Charges générales</span><strong>${money(charges)}</strong></div><div class="big"><span>Bénéfice net estimé</span><strong>${money(rev-cost-charges)}</strong></div></div>`}
-function renderHome(){let d=dateNow(),month=d.slice(0,7),os=db.orders.filter(o=>o.status!=='cancelled'&&o.date.startsWith(month)),rev=os.reduce((s,o)=>s+o.total,0),paid=os.reduce((s,o)=>s+o.paid,0),profit=rev-os.reduce((s,o)=>s+orderCost(o),0)-db.expenses.filter(e=>e.date.startsWith(month)).reduce((s,e)=>s+e.amount,0);setText('sRevenue',money(rev));setText('sPaid',money(paid));setText('sProfit',money(profit));setText('sBank',money(bankStats().balance));let recent=[...db.orders].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,5);document.getElementById('recent').innerHTML=recent.length?recent.map(o=>`<div class="clientrow"><div><strong>${esc(orderClientName(o))}</strong><small>${dateLabel(o.date)} · ${esc(o.time)}</small></div><strong>${money(o.total)}</strong></div>`).join(''):'<div class="empty">Tes commandes apparaîtront ici.</div>';let top=rankingData('month','spent').slice(0,5);document.getElementById('topHome').innerHTML=top.length?top.map((x,i)=>`<div class="clientrow"><div><strong>${i+1}. ${esc(x.name)}</strong><small>${x.count} commande(s)</small></div><strong>${money(x.spent)}</strong></div>`).join(''):'<div class="empty">Aucun classement disponible.</div>'}
-function renderAll(){renderHome();renderOrders();renderClients();if(document.getElementById('inventory')?.classList.contains('active'))renderCatalog();if(document.getElementById('bank')?.classList.contains('active'))renderBank();if(document.getElementById('marketing')?.classList.contains('active'))renderMarketing();if(document.getElementById('trophies')?.classList.contains('active'))renderTrophies();if(document.getElementById('finance').classList.contains('active'))renderFinance();if(document.getElementById('reports').classList.contains('active'))renderReports()}
+function renderHome(){let d=dateNow(),month=d.slice(0,7),os=db.orders.filter(o=>o.status!=='cancelled'&&o.date.startsWith(month)),rev=os.reduce((s,o)=>s+o.total,0),paid=os.reduce((s,o)=>s+o.paid,0),profit=rev-os.reduce((s,o)=>s+orderCost(o),0)-db.expenses.filter(e=>e.date.startsWith(month)).reduce((s,e)=>s+e.amount,0);setText('sRevenue',money(rev));setText('sPaid',money(paid));setText('sProfit',money(profit));let fCount=db.clients.filter(c=>c.gender==='F').length,mCount=db.clients.filter(c=>c.gender==='M').length;setText('sClients',db.clients.length);setText('sClientsDetail',`${fCount} femme${fCount>1?'s':''} · ${mCount} homme${mCount>1?'s':''}`);let recent=[...db.orders].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,5);document.getElementById('recent').innerHTML=recent.length?recent.map(o=>`<div class="clientrow"><div><strong>${esc(orderClientName(o))}</strong><small>${dateLabel(o.date)} · ${esc(o.time)}</small></div><strong>${money(o.total)}</strong></div>`).join(''):'<div class="empty">Tes commandes apparaîtront ici.</div>';let top=rankingData('month','spent').slice(0,5);document.getElementById('topHome').innerHTML=top.length?top.map((x,i)=>`<div class="clientrow"><div><strong>${i+1}. ${esc(x.name)}</strong><small>${x.count} commande(s)</small></div><strong>${money(x.spent)}</strong></div>`).join(''):'<div class="empty">Aucun classement disponible.</div>'}
+function renderAll(){renderHome();renderOrders();renderClients();if(document.getElementById('inventory')?.classList.contains('active'))renderCatalog();if(document.getElementById('bank')?.classList.contains('active'))renderBank();if(document.getElementById('marketing')?.classList.contains('active'))renderMarketing();if(document.getElementById('trophies')?.classList.contains('active'))renderTrophies();updateNotifBadge();if(document.getElementById('finance').classList.contains('active'))renderFinance();if(document.getElementById('reports').classList.contains('active'))renderReports()}
 const BACKUP_META_KEY='candyCakeBackupMeta_v1';
 const DAY_MS=24*60*60*1000;
 const WEEK_MS=7*DAY_MS;
@@ -1123,13 +1247,14 @@ function openBackup(){
     <p class="muted" style="margin-top:14px">À la fin du décompte, l'enregistrement se déclenche et le compte à rebours recommence automatiquement. Sur iPhone, utilise « Choisir l'emplacement » pour enregistrer dans ton dossier Fichiers.</p>
   `);
 }
-function importJSON(file){if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.clients)||!Array.isArray(x.orders)||!Array.isArray(x.expenses))throw 0;openConfirmModal('Restaurer la sauvegarde','Remplacer toutes les données actuelles par cette sauvegarde ?','Restaurer',()=>{db={clients:x.clients,orders:x.orders,expenses:x.expenses,catalog:Array.isArray(x.catalog)?x.catalog:[],bankTx:Array.isArray(x.bankTx)?x.bankTx:[],bankGoal:normalizeBankGoal(x.bankGoal),marketingDone:Array.isArray(x.marketingDone)?x.marketingDone:[]};ensureCatalogSeeded();save();closeModal();toast('Sauvegarde restaurée.')})}catch(e){toast('Fichier de sauvegarde invalide.')}};r.readAsText(file)}
+function importJSON(file){if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.clients)||!Array.isArray(x.orders)||!Array.isArray(x.expenses))throw 0;openConfirmModal('Restaurer la sauvegarde','Remplacer toutes les données actuelles par cette sauvegarde ?','Restaurer',()=>{db={clients:x.clients,orders:x.orders,expenses:x.expenses,catalog:Array.isArray(x.catalog)?x.catalog:[],bankTx:Array.isArray(x.bankTx)?x.bankTx:[],bankGoal:normalizeBankGoal(x.bankGoal),marketingDone:Array.isArray(x.marketingDone)?x.marketingDone:[],notifReadIds:Array.isArray(x.notifReadIds)?x.notifReadIds:[]};ensureCatalogSeeded();save();closeModal();toast('Sauvegarde restaurée.')})}catch(e){toast('Fichier de sauvegarde invalide.')}};r.readAsText(file)}
 function exportCSV(){let rows=[['Date','Heure','Client','Référence','Produits','Vente FCFA','Payé FCFA','Reste dû FCFA','Coûts directs FCFA','Bénéfice brut FCFA','Statut'],...db.orders.map(o=>[o.date,o.time,orderClientName(o),o.id,(o.items||[]).map(i=>i.name).join(', '),o.total,o.paid,o.total-o.paid,orderCost(o),o.total-orderCost(o),o.status])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),'candy-cake-commandes-'+dateNow()+'.csv')}
 function download(blob,name){let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 document.addEventListener('input',e=>{if(e.target.closest('#items')||['oPaid','oExtra'].includes(e.target.id))updateLive()});
 document.getElementById('today').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 renderAll();
+updateNotifBadge();
 tickBackup();
 if(backupIntervalId)clearInterval(backupIntervalId);
 backupIntervalId=setInterval(tickBackup,1000);
